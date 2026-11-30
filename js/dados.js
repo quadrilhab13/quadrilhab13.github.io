@@ -71,7 +71,7 @@ export const NUMEROS = [
 // premio (opcional): aparece como selo dourado embaixo do texto.
 export const HISTORIA = [
   { ano: "2022", titulo: "Nasce a Quadrilha B13", texto: "A primeira temporada da B13, na categoria roça, em Campos dos Goytacazes." },
-  { ano: "2023", titulo: "A Magia do Circo", texto: "O picadeiro chegou ao arraiá no segundo ano da quadrilha.", premio: "Melhor quadrilha da categoria roça em Campos dos Goytacazes" },
+  { ano: "2023", titulo: "Brincadeira de Criança", texto: "No segundo ano, a B13 levou para a quadra a alegria das brincadeiras de criança.", premio: "Melhor quadrilha da categoria roça em Campos dos Goytacazes" },
   { ano: "2024", titulo: "O Amor de São João", texto: "Uma temporada sobre o santo mais festeiro do São João.", premio: "Melhor quadrilha da categoria roça em Campos dos Goytacazes" },
   { ano: "2025", titulo: "No Compasso da Sanfona", texto: "O fole da sanfona puxou o passo da quadrilha do começo ao fim." },
   { ano: "2026", titulo: "Maria Bonita e os Encantos do Sertão", texto: "A B13 levou o sertão e a coragem de Maria Bonita para a quadra.", premio: "Melhor quadrilha da categoria roça em Campos dos Goytacazes" },

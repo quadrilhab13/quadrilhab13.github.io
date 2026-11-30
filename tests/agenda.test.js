@@ -82,3 +82,34 @@ test("preenchido esconde o que ainda é [[A PREENCHER]]", () => {
   assert.equal(preenchido("Fundação da quadrilha"), true);
   assert.equal(preenchido(5), true);
 });
+
+import { eventoValido, destaqueTopo } from "../js/agenda.js";
+
+test("eventoValido recusa data ou hora digitadas fora do formato", () => {
+  assert.equal(eventoValido({ data: "2027-06-12", hora: "20:00" }), true);
+  assert.equal(eventoValido({ data: "2027-06-12" }), true);
+  assert.equal(eventoValido({ data: "12/06/2027" }), false);
+  assert.equal(eventoValido({ data: "2027-06-12", hora: "20h" }), false);
+  assert.equal(eventoValido({ data: "2027-02-31" }), false);
+});
+
+test("separarAgenda ignora evento com data inválida", () => {
+  const { proximos, passados } = separarAgenda([{ data: "12/06/2027" }, { data: "2027-06-20" }], hoje);
+  assert.deepEqual(proximos.map(e => e.data), ["2027-06-20"]);
+  assert.equal(passados.length, 0);
+});
+
+test("destaqueTopo: no dia do evento diz que é hoje, mesmo depois do horário", () => {
+  const depois = new Date(2027, 5, 12, 23, 0);
+  const ev = [{ data: "2027-06-12", hora: "20:00", titulo: "Arraiá" }];
+  assert.deepEqual(destaqueTopo(ev, depois), { tipo: "hoje", evento: ev[0] });
+  assert.equal(destaqueTopo([{ data: "2027-06-12", titulo: "Sem hora" }], depois).tipo, "hoje");
+});
+
+test("destaqueTopo: conta até o próximo evento futuro; nada quando a agenda acabou", () => {
+  const agora = new Date(2027, 5, 10, 12, 0);
+  const d = destaqueTopo([{ data: "2027-06-01" }, { data: "2027-06-15", hora: "21:00" }], agora);
+  assert.equal(d.tipo, "contagem");
+  assert.equal(d.momento.getTime(), new Date(2027, 5, 15, 21, 0).getTime());
+  assert.equal(destaqueTopo([{ data: "2027-06-01" }], agora), null);
+});

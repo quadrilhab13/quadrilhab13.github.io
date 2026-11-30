@@ -7,15 +7,31 @@ Não tem banco de dados nem painel. Todo o conteúdo fica em **um arquivo só: [
 
 O site usa módulos JavaScript. Por isso, **dar dois cliques no `index.html` não funciona**: o navegador bloqueia os arquivos e a página fica sem agenda e sem fotos.
 
-Abra um terminal na pasta do projeto e rode:
+**Jeito mais fácil (VS Code):**
+1. No VS Code, abra a aba de extensões (Ctrl+Shift+X).
+2. Instale a extensão **Live Server**.
+3. Clique com o botão direito no `index.html` e escolha *Open with Live Server*.
+
+O site abre no navegador e recarrega sozinho sempre que você salva o `dados.js`.
+
+**Pelo terminal (precisa do Python):**
+1. No Explorador de Arquivos, abra a pasta do projeto.
+2. Clique na barra de endereço, digite `cmd` e aperte Enter.
+3. Rode o comando abaixo e abra http://localhost:8013 no navegador:
 
 ```
-python -m http.server 8013
+py -m http.server 8013
 ```
 
-Depois abra http://localhost:8013 no navegador. Para parar o servidor, use Ctrl+C.
+Para parar, use Ctrl+C. Se o Windows disser que `py` não existe, instale o Python em https://www.python.org/downloads/ e marque a opção "Add python.exe to PATH".
 
-Se preferir, use a extensão **Live Server** do VS Code: clique com o botão direito no `index.html` e escolha *Open with Live Server*.
+### A página ficou vazia depois que editei?
+
+Quase sempre é uma vírgula ou aspas faltando no `dados.js`. Para achar o erro:
+1. Aperte F12 no navegador.
+2. Abra a aba **Console**. A linha vermelha mostra o arquivo e o número da linha com o problema.
+
+O Console também lista os eventos com data ou hora escritas fora do formato. Esses eventos não aparecem no site até serem corrigidos.
 
 ## O que editar em `js/dados.js`
 
@@ -98,12 +114,20 @@ npm test
 
 ## Publicar (GitHub Pages)
 
+Antes de tudo, você precisa de:
+- **Git** e **GitHub CLI** instalados. Baixe em https://git-scm.com e https://cli.github.com.
+- O comando `gh auth login` rodado uma vez, para entrar na sua conta do GitHub.
+
+O GitHub Pages publica a branch `main`. Por isso, confira se o trabalho está nela antes de publicar. O comando `git branch` mostra a branch atual com `*`.
+
 Uma vez só:
 
 ```
 gh repo create quadrilha-b13 --public --source . --push
 gh api -X POST repos/SEU_USUARIO/quadrilha-b13/pages -f "source[branch]=main" -f "source[path]=/"
 ```
+
+Observação: as pastas `mockups/` e `docs/` também vão junto e ficam acessíveis pelo link. Isso não faz mal ao site.
 
 O site fica em `https://SEU_USUARIO.github.io/quadrilha-b13/`. Coloque esse link na bio do Instagram.
 

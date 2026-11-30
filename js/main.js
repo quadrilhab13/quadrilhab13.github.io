@@ -1,7 +1,7 @@
 // Monta a página a partir de js/dados.js e roda os efeitos (varal, fagulhas, marcação).
 // Para mudar conteúdo, edite js/dados.js — não precisa mexer aqui.
 import { LINKS, SITE, TEMA, NUMEROS, HISTORIA, AGENDA, SORTEIOS, GALERIA } from "./dados.js";
-import { separarAgenda, formatarData, sorteiosAtivos, linkValido, textoFalta, momentoEvento, formatarHora, preenchido } from "./agenda.js";
+import { separarAgenda, formatarData, sorteiosAtivos, linkValido, textoFalta, formatarHora, preenchido, eventoValido, destaqueTopo } from "./agenda.js";
 
 const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const dpr = Math.min(devicePixelRatio || 1, 2);
@@ -44,6 +44,8 @@ $("linha").append(...marcos.map(h => el("li", {},
   ...(preenchido(h.texto) ? [el("p", { textContent: h.texto })] : []))));
 
 /* ================= AGENDA ================= */
+AGENDA.filter(e => !eventoValido(e)).forEach(e => faltando.push(`AGENDA: "${e.titulo}" tem data ou hora fora do formato (use "AAAA-MM-DD" e "20:30") e não aparece`));
+SORTEIOS.filter(s => !eventoValido({ data: s.encerra })).forEach(s => faltando.push(`SORTEIOS: "${s.titulo}" tem 'encerra' fora do formato "AAAA-MM-DD" e não aparece`));
 const { proximos, passados } = separarAgenda(AGENDA, hoje);
 const trilha = $("trilha");
 const SEMANA_LONGA = { dom: "domingo", seg: "segunda", ter: "terça", qua: "quarta", qui: "quinta", sex: "sexta", "sáb": "sábado" };
@@ -61,20 +63,26 @@ const SEMANA_LONGA = { dom: "domingo", seg: "segunda", ter: "terça", qua: "quar
     ...(ev.exemplo ? [el("span", { className: "exemplo", textContent: "exemplo" })] : [])));
 });
 $("agenda-vazia").hidden = proximos.length > 0;
-trilha.hidden = AGENDA.length === 0;
+trilha.hidden = proximos.length + passados.length === 0;
 requestAnimationFrame(() => {
   const prox = trilha.querySelector(".ingresso:not(.passou)");
   if (prox) trilha.scrollLeft = prox.offsetLeft - trilha.firstElementChild.offsetLeft;
 });
 arrastaComMouse(trilha);
 
-// contagem regressiva para o próximo evento
-const proximo = proximos.map(momentoEvento).find(d => d > Date.now());
+// contagem regressiva (ou "É hoje!") no topo
+const txt = $("contagem-txt"), relogio = $("relogio");
 const tic = () => {
-  if (!proximo) { $("contagem-txt").textContent = "Nova agenda em breve"; return; }
-  let s = Math.max(0, (proximo - Date.now()) / 1000 | 0);
+  const dest = destaqueTopo(AGENDA, new Date());
+  if (!dest) { txt.textContent = "Nova agenda em breve"; return; }
+  if (dest.tipo === "hoje") {
+    txt.textContent = `É hoje! ${dest.evento.titulo}` + (dest.evento.hora ? `, ${formatarHora(dest.evento.hora)}` : "");
+    return;
+  }
+  let s = Math.max(0, (dest.momento - Date.now()) / 1000 | 0);
   const d = s / 86400 | 0; s %= 86400; const h = s / 3600 | 0; s %= 3600; const m = s / 60 | 0; s %= 60;
-  $("relogio").textContent = `${d}d ${String(h).padStart(2, "0")}h ${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
+  if (!txt.contains(relogio)) txt.replaceChildren("Próxima apresentação em ", relogio);
+  relogio.textContent = `${d}d ${String(h).padStart(2, "0")}h ${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
 };
 tic(); setInterval(tic, 1000);
 
@@ -126,7 +134,7 @@ if (linkValido(LINKS.instagram)) document.querySelectorAll('a[href^="https://www
 if (linkValido(LINKS.whatsapp)) $("link-whatsapp").href = LINKS.whatsapp;
 else { $("link-whatsapp").parentElement.hidden = true; faltando.push("LINKS.whatsapp"); }
 $("ano").textContent = hoje.getFullYear();
-if (faltando.length) console.info("Quadrilha B13 — conteúdo ainda a preencher em js/dados.js:\n- " + faltando.join("\n- "));
+if (faltando.length) console.info("Quadrilha B13 — a preencher ou corrigir em js/dados.js:\n- " + faltando.join("\n- "));
 
 /* ================= MENU (celular) ================= */
 const nav = $("nav"), menu = $("menu");

@@ -16,10 +16,19 @@ export function ehPassado(evento, hoje) {
   return lerData(evento.data) < soDia(hoje);
 }
 
+/** Data "AAAA-MM-DD" que existe de verdade e hora (opcional) "HH:MM". Evento fora disso não aparece. */
+export function eventoValido(evento) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(evento?.data ?? "")) return false;
+  const [a, m, d] = evento.data.split("-").map(Number), dt = lerData(evento.data);
+  if (dt.getFullYear() !== a || dt.getMonth() !== m - 1 || dt.getDate() !== d) return false;
+  return evento.hora === undefined || evento.hora === "" || /^([01]?\d|2[0-3]):[0-5]\d$/.test(evento.hora);
+}
+
 export function separarAgenda(eventos, hoje) {
   const ordem = (a, b) => (a.data < b.data ? -1 : a.data > b.data ? 1 : 0);
-  const proximos = eventos.filter(e => !ehPassado(e, hoje)).sort(ordem);
-  const passados = eventos.filter(e => ehPassado(e, hoje)).sort((a, b) => ordem(b, a));
+  const validos = eventos.filter(eventoValido);
+  const proximos = validos.filter(e => !ehPassado(e, hoje)).sort(ordem);
+  const passados = validos.filter(e => ehPassado(e, hoje)).sort((a, b) => ordem(b, a));
   return { proximos, passados };
 }
 
@@ -66,4 +75,13 @@ export function formatarHora(hora) {
 export function preenchido(v) {
   if (typeof v === "number") return true;
   return typeof v === "string" && v.trim() !== "" && !v.includes("[[");
+}
+
+/** O que o topo mostra: evento de hoje ("É hoje!"), contagem até o próximo, ou null (agenda acabou). */
+export function destaqueTopo(eventos, agora) {
+  const { proximos } = separarAgenda(eventos, agora);
+  const deHoje = proximos.find(e => textoFalta(e, agora) === "É hoje!");
+  if (deHoje) return { tipo: "hoje", evento: deHoje };
+  const prox = proximos.find(e => momentoEvento(e) > agora);
+  return prox ? { tipo: "contagem", evento: prox, momento: momentoEvento(prox) } : null;
 }

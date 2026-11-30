@@ -51,3 +51,34 @@ test("linkValido", () => {
   assert.equal(linkValido(undefined), false);
   assert.equal(linkValido("https://forms.gle/abc"), true);
 });
+
+import { textoFalta, momentoEvento, formatarHora, preenchido } from "../js/agenda.js";
+
+test("textoFalta conta só dias, não horas", () => {
+  const noite = new Date(2027, 5, 12, 23, 0);
+  assert.equal(textoFalta({ data: "2027-06-11" }, noite), "Já aconteceu");
+  assert.equal(textoFalta({ data: "2027-06-12" }, noite), "É hoje!");
+  assert.equal(textoFalta({ data: "2027-06-13" }, noite), "É amanhã");
+  assert.equal(textoFalta({ data: "2027-06-25" }, noite), "Faltam 13 dias");
+});
+
+test("momentoEvento junta data e hora local", () => {
+  const d = momentoEvento({ data: "2027-06-12", hora: "20:30" });
+  assert.deepEqual([d.getDate(), d.getHours(), d.getMinutes()], [12, 20, 30]);
+  assert.equal(momentoEvento({ data: "2027-06-12" }).getHours(), 0);
+});
+
+test("formatarHora", () => {
+  assert.equal(formatarHora("20:00"), "20h");
+  assert.equal(formatarHora("20:30"), "20h30");
+  assert.equal(formatarHora(""), "");
+  assert.equal(formatarHora(undefined), "");
+});
+
+test("preenchido esconde o que ainda é [[A PREENCHER]]", () => {
+  assert.equal(preenchido("[[A PREENCHER]]"), false);
+  assert.equal(preenchido(""), false);
+  assert.equal(preenchido(undefined), false);
+  assert.equal(preenchido("Fundação da quadrilha"), true);
+  assert.equal(preenchido(5), true);
+});

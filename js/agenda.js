@@ -37,3 +37,33 @@ export function sorteiosAtivos(sorteios, hoje) {
 export function linkValido(url) {
   return typeof url === "string" && /^https?:\/\//.test(url) && !url.includes("[[");
 }
+
+/** Texto do cartão: compara só o dia, nunca a hora (evita "Faltam 13" virar 12 à noite). */
+export function textoFalta(evento, hoje) {
+  const dias = Math.round((lerData(evento.data) - soDia(hoje)) / 864e5);
+  if (dias < 0) return "Já aconteceu";
+  if (dias === 0) return "É hoje!";
+  if (dias === 1) return "É amanhã";
+  return `Faltam ${dias} dias`;
+}
+
+/** Data + hora ("20:30") do evento, para a contagem regressiva. Sem hora = meia-noite. */
+export function momentoEvento(evento) {
+  const d = lerData(evento.data);
+  const [h = 0, m = 0] = (evento.hora || "").split(":").map(Number);
+  d.setHours(h || 0, m || 0, 0, 0);
+  return d;
+}
+
+/** "20:00" -> "20h", "20:30" -> "20h30". */
+export function formatarHora(hora) {
+  if (!hora) return "";
+  const [h, m = "00"] = hora.split(":");
+  return m === "00" ? `${Number(h)}h` : `${Number(h)}h${m}`;
+}
+
+/** Conteúdo que ainda não chegou ("" ou "[[...]]") não aparece no site. */
+export function preenchido(v) {
+  if (typeof v === "number") return true;
+  return typeof v === "string" && v.trim() !== "" && !v.includes("[[");
+}

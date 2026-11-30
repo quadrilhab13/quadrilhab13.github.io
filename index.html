@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quadrilha B13 | Quadrilha junina de Campos dos Goytacazes</title>
+<meta name="description" content="Quadrilha B13: quadrilha junina da categoria roça de Campos dos Goytacazes, RJ. Agenda de apresentações, tema da temporada, fotos e inscrições.">
+<meta property="og:title" content="Quadrilha B13">
+<meta property="og:description" content="Quadrilha junina da categoria roça de Campos dos Goytacazes, RJ. Veja a agenda e o tema da temporada.">
+<meta property="og:image" content="img/b13-foto-06.jpg">
+<meta name="theme-color" content="#02121a">
+<link rel="icon" href="img/logo-b13.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --creme:#fff3df;
+    --creme-2:#f3dcc0;
+    --fonte:"Bricolage Grotesque", system-ui, sans-serif;
+    --p:0; /* progresso da rolagem: 0 = fim de tarde, 1 = noite */
+    /* ---- valores padrão; o TEMA da temporada (js/dados.js) sobrescreve ---- */
+    --a1:#ffd27a; --a2:#ff8a3d; --a3:#ff4e7e; --a4:#2f6bff;
+    --c1:#07051a; --c2:#140a2e; --c3:#2a0d36; --c4:#4a1430; --c5:#6a2420;
+    --n1:#030310; --n2:#120a22;
+    --brilho:255,110,40; --brilho2:200,40,90; --cartao:30,22,70;
+    --fonte-tema:var(--fonte);
+    --largura:min(70rem,100% - 2.5rem);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:5.5rem}
+  body{font-family:var(--fonte);color:var(--creme);line-height:1.55;background:var(--c1);overflow-x:hidden}
+  a,button{color:inherit;font:inherit}
+  button{cursor:pointer;border:0;background:none}
+  img{max-width:100%}
+  :focus-visible{outline:3px solid var(--a2);outline-offset:3px;border-radius:6px}
+  [hidden]{display:none!important}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .pular{position:fixed;top:-4rem;left:1rem;z-index:50;padding:.6rem 1rem;border-radius:999px;background:var(--creme);color:#111;font-weight:700}
+  .pular:focus{top:1rem}
+
+  /* ---------- céu que vira noite ---------- */
+  .ceu{position:fixed;inset:0;z-index:-1;pointer-events:none}
+  .ceu div{position:absolute;inset:0}
+  .tarde{background:
+      radial-gradient(90% 45% at 70% 108%, rgba(var(--brilho),.45), transparent 65%),
+      radial-gradient(60% 40% at 15% 100%, rgba(var(--brilho2),.30), transparent 70%),
+      linear-gradient(180deg,var(--c1) 0%,var(--c2) 35%,var(--c3) 62%,var(--c4) 85%,var(--c5) 100%)}
+  .noite{opacity:calc(var(--p) * 1.25);
+    background:
+      radial-gradient(120% 50% at 50% 118%, rgba(var(--brilho),.22), transparent 60%),
+      linear-gradient(180deg,var(--n1) 0%,var(--n1) 40%,var(--n2) 100%)}
+  .estrelas{opacity:calc(var(--p) * 1.4 - .2);
+    background-image:
+      radial-gradient(1.6px 1.6px at 8% 12%,#fff 50%,transparent 51%),
+      radial-gradient(1.2px 1.2px at 22% 30%,#fffc 50%,transparent 51%),
+      radial-gradient(1.8px 1.8px at 37% 8%,#fff 50%,transparent 51%),
+      radial-gradient(1.2px 1.2px at 49% 24%,#fffa 50%,transparent 51%),
+      radial-gradient(1.6px 1.6px at 63% 14%,#fff 50%,transparent 51%),
+      radial-gradient(1.2px 1.2px at 74% 34%,#fffb 50%,transparent 51%),
+      radial-gradient(1.8px 1.8px at 86% 9%,#fff 50%,transparent 51%),
+      radial-gradient(1.2px 1.2px at 94% 27%,#fffa 50%,transparent 51%),
+      radial-gradient(1.2px 1.2px at 15% 52%,#fff8 50%,transparent 51%),
+      radial-gradient(1.4px 1.4px at 57% 46%,#fff9 50%,transparent 51%),
+      radial-gradient(1.2px 1.2px at 81% 58%,#fff8 50%,transparent 51%);
+    animation:pisca 5s ease-in-out infinite alternate}
+  @keyframes pisca{to{filter:brightness(.6)}}
+
+  /* ---------- nav ---------- */
+  .nav{position:fixed;top:.8rem;left:50%;transform:translateX(-50%);z-index:20;width:min(70rem,100% - 1.5rem);
+    display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.5rem .6rem .5rem 1rem;border-radius:1.6rem;
+    background:rgba(var(--cartao),.45);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);
+    border:1px solid rgba(255,255,255,.14)}
+  .marca{display:flex;align-items:center;gap:.55rem;text-decoration:none;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+  .marca img{width:2.2rem;height:2.2rem;object-fit:contain}
+  .nav ul{display:flex;gap:1.5rem;list-style:none;font-weight:500}
+  .nav ul a{text-decoration:none;opacity:.8}
+  .nav ul a:hover{opacity:1}
+  .nav-dir{display:flex;align-items:center;gap:.4rem}
+  .menu{display:none;width:2.6rem;height:2.6rem;border-radius:50%;place-items:center}
+  .menu span,.menu span::before,.menu span::after{display:block;width:1.2rem;height:2px;background:currentColor;border-radius:2px;position:relative;transition:transform .3s}
+  .menu span::before,.menu span::after{content:"";position:absolute;left:0}
+  .menu span::before{top:-6px}.menu span::after{top:6px}
+  .nav.aberta .menu span{background:transparent}
+  .nav.aberta .menu span::before{transform:translateY(6px) rotate(45deg)}
+  .nav.aberta .menu span::after{transform:translateY(-6px) rotate(-45deg)}
+
+  .btn{display:inline-flex;align-items:center;gap:.5rem;white-space:nowrap;text-decoration:none;font-weight:700;padding:.85rem 1.5rem;border-radius:999px;
+    transition:transform .25s cubic-bezier(.2,.9,.3,1.3), box-shadow .25s}
+  .btn:hover{transform:translateY(-2px) scale(1.03)}
+  .btn-fogo{color:#1e0e00;background:linear-gradient(120deg,var(--a1),var(--a2) 45%,var(--a3),var(--a1));background-size:200% 100%;
+    box-shadow:0 10px 30px -10px rgba(var(--brilho),.8);animation:brilho 6s linear infinite}
+  @keyframes brilho{to{background-position:200% 0}}
+  .btn-vidro{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(8px)}
+  .nav .btn{padding:.55rem 1.1rem}
+
+  /* ---------- topo ---------- */
+  .hero{position:relative;min-height:100svh;display:grid;align-items:center;padding:12rem 0 6rem;overflow:hidden}
+  .hero-foto{position:absolute;inset:0;background:url("img/b13-foto-06.jpg") center 35%/cover no-repeat;opacity:.22;
+    filter:saturate(.7) contrast(1.1);mix-blend-mode:luminosity;
+    -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 30%,#000 60%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 30%,#000 60%,transparent 100%)}
+  #fagulhas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  #varal{position:absolute;top:0;left:0;width:100%;height:210px;touch-action:none;cursor:grab;z-index:2}
+  #varal.puxando{cursor:grabbing}
+  .dica{position:absolute;top:150px;right:1.5rem;z-index:3;font-size:.85rem;opacity:.75;pointer-events:none;animation:some 1s 3s both}
+  @keyframes some{from{opacity:0;transform:translateY(-6px)}to{opacity:.75}}
+  .horizonte{position:absolute;left:0;right:0;bottom:0;height:min(34vh,15rem);z-index:0;pointer-events:none;display:none}
+  .horizonte svg{width:100%;height:100%;display:block}
+  [data-ornamento="mandacaru"] .horizonte.mandacaru{display:block}
+  .hero-in{position:relative;z-index:1;width:var(--largura);margin-inline:auto;display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center}
+  h1{font-weight:800;font-size:clamp(2.8rem,7.2vw,6.2rem);line-height:.95;letter-spacing:-.035em;font-variation-settings:"opsz" 96}
+  h1 .p{display:inline-block;background:linear-gradient(100deg,#fff3df 10%,var(--a1) 35%,var(--a2) 55%,var(--a3) 75%,#fff3df 95%);
+    background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:entra .9s cubic-bezier(.2,.8,.2,1) both, corre 9s linear infinite;animation-delay:calc(var(--i) * 70ms), 0s}
+  @keyframes entra{from{opacity:0;transform:translateY(.5em) rotate(4deg);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+  @keyframes corre{to{background-position:-250% 0}}
+  .intro{max-width:32rem;margin-top:1.5rem;font-size:1.15rem;color:var(--creme-2);animation:entra 1s .7s both}
+  .selo-tema{display:inline-flex;align-items:center;gap:.6rem;margin-bottom:1.4rem;padding:.3rem .9rem .3rem .3rem;border-radius:999px;text-decoration:none;
+    font-size:.92rem;background:rgba(var(--cartao),.55);border:1px solid rgba(255,255,255,.16);animation:entra .8s both}
+  .selo-tema img{width:1.9rem;height:1.9rem;border-radius:50%;object-fit:cover}
+  .selo-tema b{font-weight:700;color:var(--a1)}
+  .contagem{display:inline-flex;align-items:center;gap:.8rem;margin-top:1.8rem;padding:.55rem 1rem .55rem .6rem;border-radius:999px;text-decoration:none;
+    background:rgba(10,8,30,.35);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px);animation:entra 1s .85s both}
+  .contagem .pulso{flex:none;width:.7rem;height:.7rem;border-radius:50%;background:var(--a2);box-shadow:0 0 0 0 rgba(var(--brilho),.7);animation:pulso 1.6s infinite}
+  @keyframes pulso{to{box-shadow:0 0 0 12px rgba(var(--brilho),0)}}
+  .contagem b{font-variant-numeric:tabular-nums}
+  .acoes{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem;animation:entra 1s 1s both}
+  .palco{position:relative;display:grid;place-items:center;perspective:900px}
+  .aura{position:absolute;width:115%;aspect-ratio:1;border-radius:50%;
+    background:conic-gradient(from 0deg,var(--a3),var(--a2),var(--a1),var(--a4),var(--a3));
+    filter:blur(60px);opacity:.55;animation:gira 14s linear infinite}
+  @keyframes gira{to{transform:rotate(1turn)}}
+  .flutua{animation:flutua 6s ease-in-out infinite}
+  @keyframes flutua{50%{transform:translateY(-14px)}}
+  .logo{width:min(100%,30rem);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .4s cubic-bezier(.2,.8,.2,1);
+    filter:drop-shadow(0 40px 50px rgba(0,0,0,.45));animation:surge 1.2s .2s cubic-bezier(.2,.9,.3,1.25) backwards}
+  @keyframes surge{from{opacity:0;transform:scale(.7) rotate(-10deg)}to{opacity:1;transform:none}}
+
+  /* ---------- seções: cabeçalho comum ---------- */
+  section{position:relative}
+  .cab{width:var(--largura);margin-inline:auto;display:flex;align-items:end;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+  h2{font-weight:800;font-size:clamp(2.2rem,5vw,4rem);line-height:1;letter-spacing:-.03em}
+  .cab p{max-width:26rem;color:var(--creme-2)}
+  .vazio{width:var(--largura);margin:2.5rem auto 0;padding:1.6rem;border-radius:1.2rem;border:1.5px dashed rgba(255,255,255,.25);color:var(--creme-2)}
+  .vazio a{color:var(--a1);font-weight:700}
+
+  /* ---------- tema da temporada ---------- */
+  .tema{padding:7rem 0 6rem}
+  .tema-in{width:var(--largura);margin-inline:auto;display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(2rem,6vw,5rem);align-items:center}
+  .cartaz{position:relative;margin:0;transform:rotate(-3deg);transition:transform .6s cubic-bezier(.2,.9,.3,1.3)}
+  .cartaz:hover{transform:rotate(0deg) scale(1.02)}
+  .cartaz::before{content:"";position:absolute;inset:-12%;z-index:-1;border-radius:50%;
+    background:radial-gradient(closest-side,var(--a4),transparent);opacity:.45;filter:blur(30px)}
+  .cartaz::after{content:"";position:absolute;top:-.9rem;left:50%;width:6.5rem;height:1.8rem;transform:translateX(-50%) rotate(2deg);
+    background:rgba(255,243,223,.55);box-shadow:0 2px 6px rgba(0,0,0,.25)}
+  .cartaz img{display:block;width:100%;border-radius:.4rem;filter:drop-shadow(0 30px 30px rgba(0,0,0,.6))}
+  .tema-ano{color:var(--creme-2);font-size:1.05rem}
+  .tema-ano b{color:var(--a1);font-weight:700}
+  .tema-nome{font-family:var(--fonte-tema);font-weight:700;font-size:clamp(3rem,7.5vw,6rem);line-height:.92;margin-top:.6rem;letter-spacing:0;
+    color:var(--creme);text-shadow:0 .06em 0 rgba(0,0,0,.35);text-wrap:balance}
+  .tema-nome small{display:block;font-size:.5em;line-height:1.05;margin-top:.25em;color:var(--a1)}
+  .tema-chamada{font-size:clamp(1.25rem,2.2vw,1.6rem);line-height:1.35;font-weight:600;margin-top:1.8rem;max-width:34rem;text-wrap:pretty}
+  .tema-texto p{max-width:36rem;margin-top:1rem;color:var(--creme-2);text-wrap:pretty}
+  .tema-itens{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:2.2rem}
+  .tema-itens div{border-top:2px solid var(--a2);padding-top:.7rem}
+  .tema-itens dt{font-weight:700}
+  .tema-itens dd{font-size:.94rem;color:var(--creme-2);margin-top:.2rem}
+
+  /* ---------- história ---------- */
+  .historia{padding:6rem 0}
+  .historia-in{width:var(--largura);margin-inline:auto;display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(2rem,6vw,5rem);align-items:start}
+  .historia-in > div:first-child{position:sticky;top:7rem}
+  .historia-in > div > p{margin-top:1.2rem;max-width:28rem;color:var(--creme-2)}
+  .numeros{display:flex;flex-wrap:wrap;gap:2rem;margin-top:2rem;list-style:none}
+  .numeros b{display:block;font-size:3rem;font-weight:800;line-height:1;letter-spacing:-.04em;
+    background:linear-gradient(180deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .numeros span{font-size:.95rem;color:var(--creme-2)}
+  .linha{list-style:none;position:relative;padding-left:2rem}
+  .linha::before{content:"";position:absolute;left:.45rem;top:.4rem;bottom:.4rem;width:2px;background:linear-gradient(var(--a1),var(--a3),transparent)}
+  .linha li{position:relative;padding-bottom:2.4rem}
+  .linha li::before{content:"";position:absolute;left:-1.85rem;top:.35rem;width:.9rem;height:.9rem;border-radius:50%;background:var(--a1);box-shadow:0 0 0 4px rgba(var(--brilho),.25)}
+  .linha .ano{font-weight:800;font-size:1.1rem;color:var(--a1);font-variant-numeric:tabular-nums}
+  .linha h3{font-size:1.4rem;line-height:1.2;margin-top:.2rem}
+  .linha p{margin-top:.4rem;color:var(--creme-2);max-width:34rem}
+
+  /* ---------- agenda ---------- */
+  .agenda{padding:6rem 0 7rem}
+  .trilha{display:flex;gap:1.4rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:3rem max(1.25rem,calc((100% - 70rem)/2)) 2rem;
+    scroll-padding-inline:max(1.25rem,calc((100% - 70rem)/2));scrollbar-width:none;cursor:grab;list-style:none}
+  .trilha::-webkit-scrollbar{display:none}
+  .trilha.arrastando{cursor:grabbing;scroll-snap-type:none}
+  .ingresso{flex:0 0 min(22rem,82vw);scroll-snap-align:start;position:relative;border-radius:1.6rem;padding:1.8rem;
+    border:1.5px solid transparent;
+    background:linear-gradient(160deg,rgba(var(--cartao),.82),rgba(8,8,24,.9)) padding-box,
+               linear-gradient(140deg,var(--a1),var(--a3) 40%,var(--a2) 70%,var(--a4)) border-box;
+    transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+  .ingresso:hover{transform:translateY(-8px) rotate(-1deg)}
+  .ingresso .dia{font-size:5.5rem;font-weight:800;line-height:.85;letter-spacing:-.05em;
+    background:linear-gradient(180deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .ingresso .mes{font-size:1.2rem;font-weight:700;margin-top:.4rem}
+  .ingresso h3{font-size:1.35rem;line-height:1.2;margin-top:1.4rem;font-weight:700}
+  .ingresso .onde{color:var(--creme-2);margin-top:.4rem}
+  .ingresso .onde a{color:var(--a1)}
+  .ingresso .hora{position:absolute;top:1.8rem;right:1.8rem;padding:.25rem .75rem;border-radius:999px;background:rgba(255,255,255,.1);font-weight:700}
+  .ingresso .falta{display:inline-block;margin-top:1.2rem;font-size:.9rem;color:var(--a1)}
+  .ingresso.passou{filter:grayscale(.8);opacity:.45}
+  .ingresso.passou .falta{color:var(--creme-2)}
+  .exemplo{position:absolute;bottom:1.6rem;right:1.8rem;font-size:.75rem;padding:.1rem .5rem;border-radius:999px;border:1px dashed rgba(255,255,255,.4);opacity:.8}
+
+  /* ---------- varal de fotos ---------- */
+  .galeria{padding:6rem 0 5rem}
+  .fotos{display:flex;gap:2.2rem;overflow-x:auto;padding:3.2rem max(1.25rem,calc((100% - 70rem)/2)) 3rem;scrollbar-width:none;cursor:grab;list-style:none;
+    background:linear-gradient(rgba(255,240,215,.55),rgba(255,240,215,.55)) 0 3.1rem/100% 1.5px no-repeat local}
+  .fotos::-webkit-scrollbar{display:none}
+  .fotos.arrastando{cursor:grabbing}
+  .polaroide{flex:0 0 auto;position:relative;padding:.6rem .6rem 2.2rem;background:#f5ecdf;border-radius:3px;
+    box-shadow:0 22px 40px -14px rgba(0,0,0,.7);transform-origin:50% -1rem;
+    transform:rotate(calc(var(--r) + var(--balanco, 0deg)));transition:transform .6s cubic-bezier(.2,.9,.3,1.4)}
+  .polaroide:hover{transform:rotate(0deg) scale(1.04);z-index:2}
+  .polaroide::before{content:"";position:absolute;top:-1.1rem;left:50%;width:.7rem;height:1.8rem;transform:translateX(-50%);
+    background:linear-gradient(90deg,#8a5a34,#c48b55 50%,#8a5a34);border-radius:2px;box-shadow:0 2px 4px rgba(0,0,0,.4)}
+  .polaroide img{display:block;height:min(19rem,52vw);width:auto;max-width:78vw;object-fit:cover;border-radius:1px;pointer-events:none}
+  .polaroide button{position:absolute;inset:0;width:100%;height:100%;cursor:zoom-in}
+  .tela{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh;color:var(--creme)}
+  .tela::backdrop{background:rgba(4,3,14,.88);backdrop-filter:blur(8px)}
+  .tela[open]{display:grid;place-items:center}
+  .tela img{max-width:min(92vw,80rem);max-height:84vh;border-radius:.6rem;box-shadow:0 30px 80px rgba(0,0,0,.6);animation:surge .45s cubic-bezier(.2,.9,.3,1.2)}
+  .tela .ctl{position:fixed;top:50%;transform:translateY(-50%);width:3.2rem;height:3.2rem;border-radius:50%;background:rgba(255,255,255,.12);font-size:1.6rem;font-weight:800}
+  .tela .ctl:hover{background:rgba(var(--brilho),.45)}
+  .tela .ant{left:1rem}.tela .prox{right:1rem}
+  .tela .fechar{position:fixed;top:1rem;right:1rem;transform:none;font-size:1.2rem}
+
+  /* ---------- marcação ---------- */
+  #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+  .marcacao{padding:6rem 0 7rem}
+  .marcacao .cab{align-items:start}
+  .falas{width:var(--largura);margin:3rem auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(12.5rem,1fr));gap:1rem}
+  .fala{position:relative;text-align:left;padding:1.5rem 1.4rem 1.3rem;border-radius:1.2rem;border:1.5px solid transparent;
+    background:linear-gradient(160deg,rgba(var(--cartao),.9),rgba(8,8,22,.95)) padding-box,
+               linear-gradient(140deg,var(--a1),var(--a3) 50%,var(--a4)) border-box;
+    transition:transform .3s cubic-bezier(.2,.9,.3,1.3), background .3s}
+  .fala:hover{transform:translateY(-4px) rotate(-1deg)}
+  .fala:active{transform:scale(.96)}
+  .fala b{display:block;font-size:1.6rem;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+  .fala span{display:block;margin-top:.5rem;font-size:.92rem;color:var(--creme-2);opacity:.8}
+  .fala.usada{background:linear-gradient(160deg,rgba(var(--brilho),.25),rgba(8,8,22,.95)) padding-box,
+               linear-gradient(140deg,var(--a1),var(--a2) 50%,var(--a3)) border-box}
+  .grito{position:fixed;inset:0;z-index:35;display:grid;place-items:center;pointer-events:none;opacity:0;
+    background:radial-gradient(circle at center, rgba(6,4,18,.55), rgba(6,4,18,.85));
+    backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
+    font-weight:800;font-size:clamp(3rem,12vw,9rem);letter-spacing:-.04em;text-align:center;padding:1rem}
+  .grito span{background:linear-gradient(100deg,var(--a1),var(--a2),var(--a3));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .grito.ativo{animation:palco 1.5s ease both}
+  .grito.ativo span{animation:grita 1.5s cubic-bezier(.2,.9,.3,1.3) both}
+  @keyframes palco{0%{opacity:0}12%{opacity:1}72%{opacity:1}100%{opacity:0}}
+  @keyframes grita{0%{transform:scale(.5) rotate(-8deg)}25%{transform:scale(1.05) rotate(2deg)}70%{transform:scale(1)}100%{transform:scale(1.12)}}
+  body.balance .cab, body.balance .hero-in, body.balance .faca-in{animation:balance .6s ease-in-out 4}
+  body.balance .fala:nth-child(odd), body.balance .ingresso:nth-child(odd), body.balance .polaroide:nth-child(odd){animation:balance .6s ease-in-out 4}
+  body.balance .fala:nth-child(even), body.balance .ingresso:nth-child(even), body.balance .polaroide:nth-child(even){animation:balance-volta .6s ease-in-out 4}
+  @keyframes balance{25%{transform:translate(-22px,-6px) rotate(-4deg)}75%{transform:translate(22px,-6px) rotate(4deg)}}
+  @keyframes balance-volta{25%{transform:translate(22px,-6px) rotate(4deg)}75%{transform:translate(-22px,-6px) rotate(-4deg)}}
+
+  /* ---------- faça parte ---------- */
+  .faca{padding:4rem 0 6rem}
+  .faca-in{width:var(--largura);margin-inline:auto;display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:center;
+    padding:clamp(2rem,5vw,3.5rem);border-radius:2rem;border:1.5px solid transparent;
+    background:radial-gradient(80% 120% at 100% 100%,rgba(var(--brilho),.28),transparent 60%) padding-box,
+               linear-gradient(160deg,rgba(var(--cartao),.9),rgba(8,8,22,.95)) padding-box,
+               linear-gradient(140deg,var(--a1),var(--a3) 50%,var(--a4)) border-box}
+  .faca-in p{margin-top:1rem;max-width:34rem;color:var(--creme-2)}
+  .breve{font-weight:700;color:var(--a1)}
+
+  /* ---------- sorteios ---------- */
+  .sorteios{padding:4rem 0 6rem}
+  .lista-sorteios{width:var(--largura);margin:2.5rem auto 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(18rem,1fr));gap:1.4rem;list-style:none}
+  .sorteio{padding:1.8rem;border-radius:1.6rem;background:rgba(var(--cartao),.7);border:1px solid rgba(255,255,255,.14)}
+  .sorteio h3{font-size:1.35rem;line-height:1.2}
+  .sorteio .premio{margin-top:.6rem;font-size:1.1rem;font-weight:700;color:var(--a1)}
+  .sorteio p{margin-top:.5rem;color:var(--creme-2)}
+  .sorteio .btn{margin-top:1.2rem}
+
+  /* ---------- rodapé ---------- */
+  .rodape{padding:4rem 0 3rem;border-top:1px solid rgba(255,255,255,.1)}
+  .rodape-in{width:var(--largura);margin-inline:auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.5rem}
+  .rodape ul{display:flex;flex-wrap:wrap;gap:1.4rem;list-style:none}
+  .rodape a{text-decoration:none;font-weight:600}
+  .rodape a:hover{color:var(--a1)}
+  .rodape small{display:block;margin-top:.4rem;color:var(--creme-2);opacity:.8}
+
+  @media (max-width:860px){
+    .menu{display:grid}
+    .nav{flex-wrap:wrap}
+    .nav ul{display:none;order:3;width:100%;flex-direction:column;gap:0;padding:.4rem 0 .6rem}
+    .nav.aberta ul{display:flex}
+    .nav ul a{display:block;padding:.7rem .4rem;font-size:1.1rem;opacity:1}
+    .hero{padding-top:11rem}
+    .hero-in{grid-template-columns:1fr}
+    .palco{order:-1}
+    .logo{width:min(72%,19rem)}
+    .dica{top:160px;left:1.25rem;right:auto}
+    .tema-in,.historia-in{grid-template-columns:1fr}
+    .historia-in > div:first-child{position:static}
+    .cartaz{width:min(82%,22rem);margin-inline:auto}
+    .tema-itens{grid-template-columns:1fr}
+    .faca-in{grid-template-columns:1fr}
+  }
+  @media (max-width:420px){ .nav .btn-fogo{display:none} }
+  /* menos movimento: corta só o que se mexe sozinho; o que a pessoa pede clicando (marcação) continua */
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    h1 .p,.intro,.contagem,.acoes,.aura,.flutua,.logo,.estrelas,.btn-fogo,.pulso,.dica,.selo-tema{animation:none!important}
+  }
+</style>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <div class="ceu" aria-hidden="true"><div class="tarde"></div><div class="noite"></div><div class="estrelas"></div></div>
+
+  <nav class="nav" id="nav" aria-label="Principal">
+    <a class="marca" href="#topo"><img src="img/logo-b13.png" alt="">Quadrilha B13</a>
+    <ul id="menu-links">
+      <li><a href="#tema" id="nav-tema">Tema</a></li>
+      <li><a href="#historia">História</a></li>
+      <li><a href="#agenda">Agenda</a></li>
+      <li><a href="#galeria">Galeria</a></li>
+      <li><a href="#faca-parte">Faça parte</a></li>
+    </ul>
+    <div class="nav-dir">
+      <a class="btn btn-fogo" href="#agenda">Ver agenda</a>
+      <button class="menu" id="menu" aria-expanded="false" aria-controls="menu-links"><span></span><b class="sr">Menu</b></button>
+    </div>
+  </nav>
+
+  <header class="hero" id="topo">
+    <div class="hero-foto" aria-hidden="true"></div>
+    <div class="horizonte mandacaru" aria-hidden="true">
+      <svg viewBox="0 0 1200 240" preserveAspectRatio="xMidYMax slice">
+        <defs>
+          <symbol id="mc" viewBox="0 0 100 200"><path fill="currentColor" d="M42 200V40a8 8 0 0 1 16 0V200ZM42 124H26a8 8 0 0 1-8-8V78a6 6 0 0 1 12 0V112H42ZM58 104H74a8 8 0 0 0 8-8V56a6 6 0 0 0-12 0V92H58Z"/></symbol>
+        </defs>
+        <g style="color:#020b10" opacity=".9">
+          <use href="#mc" x="0" y="70" width="90" height="180"/>
+          <use href="#mc" x="110" y="140" width="50" height="100"/>
+          <use href="#mc" x="930" y="40" width="110" height="220"/>
+          <use href="#mc" x="1060" y="120" width="60" height="120"/>
+          <use href="#mc" x="560" y="170" width="34" height="68"/>
+          <path fill="currentColor" d="M0 240V218Q300 200 600 214T1200 208V240Z"/>
+        </g>
+      </svg>
+    </div>
+    <canvas id="fagulhas" aria-hidden="true"></canvas>
+    <canvas id="varal" aria-hidden="true"></canvas>
+    <p class="dica" aria-hidden="true">Puxe o varal</p>
+    <div class="hero-in">
+      <div>
+        <a class="selo-tema" href="#tema"><img id="selo-img" src="" alt=""><span>Tema <span id="selo-ano"></span>: <b id="selo-nome"></b></span></a>
+        <h1 id="titulo"></h1>
+        <p class="intro" id="intro"></p>
+        <a class="contagem" href="#agenda"><span class="pulso" aria-hidden="true"></span><span id="contagem-txt">Próxima apresentação em <b id="relogio">…</b></span></a>
+        <div class="acoes">
+          <a class="btn btn-fogo" href="#agenda">Ver agenda</a>
+          <a class="btn btn-vidro" href="#faca-parte">Quero dançar</a>
+        </div>
+      </div>
+      <div class="palco">
+        <div class="aura" aria-hidden="true"></div>
+        <div class="flutua"><img class="logo" id="logo" src="img/logo-b13.png" alt="Logo da Quadrilha B13: brasão de juta com sanfona, bandeirinhas e coração"></div>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="tema" id="tema" aria-labelledby="tema-nome">
+      <div class="tema-in">
+        <figure class="cartaz"><img id="tema-cartaz" src="" alt=""></figure>
+        <div>
+          <p class="tema-ano">Tema da temporada <b id="tema-ano"></b></p>
+          <h2 class="tema-nome" id="tema-nome"></h2>
+          <p class="tema-chamada" id="tema-chamada"></p>
+          <div class="tema-texto" id="tema-texto"></div>
+          <dl class="tema-itens" id="tema-itens"></dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="historia" id="historia" aria-labelledby="h-historia">
+      <div class="historia-in">
+        <div>
+          <h2 id="h-historia">Nossa<br>história</h2>
+          <p>Da categoria roça, de Campos dos Goytacazes para os arraiás da região. Uma temporada de cada vez.</p>
+          <ul class="numeros" id="numeros"></ul>
+        </div>
+        <ol class="linha" id="linha"></ol>
+      </div>
+    </section>
+
+    <section class="agenda" id="agenda" aria-labelledby="h-agenda">
+      <div class="cab">
+        <h2 id="h-agenda">Onde a gente<br>vai dançar</h2>
+        <p>Arraiás, concursos e festas confirmados para a temporada. Arraste para o lado para ver todos.</p>
+      </div>
+      <ol class="trilha" id="trilha"></ol>
+      <p class="vazio" id="agenda-vazia" hidden>Nova agenda em breve. Acompanhe as datas no <a href="https://www.instagram.com/quadrilha.b13/">Instagram da B13</a>.</p>
+    </section>
+
+    <section class="galeria" id="galeria" aria-labelledby="h-galeria">
+      <div class="cab">
+        <h2 id="h-galeria">A família<br>B13</h2>
+        <p>Ensaios, arraiás e concursos das últimas temporadas. Arraste o varal e toque numa foto para ampliar.</p>
+      </div>
+      <ul class="fotos" id="fotos"></ul>
+    </section>
+
+    <section class="marcacao" id="marcacao" aria-labelledby="h-marcacao">
+      <div class="cab">
+        <h2 id="h-marcacao">Faz a<br>marcação</h2>
+        <p>Na quadrilha, quem manda é o marcador. Escolha um comando e veja o arraiá obedecer.</p>
+      </div>
+      <div class="falas" id="falas">
+        <button class="fala" data-fala="anarrie"><b>Anarriê!</b><span>Bate um vento no arraiá</span></button>
+        <button class="fala" data-fala="balance"><b>Balancê!</b><span>Todo mundo balança</span></button>
+        <button class="fala" data-fala="chuva"><b>Olha a chuva!</b><span>Corre que vai molhar</span></button>
+        <button class="fala" data-fala="cobra"><b>Olha a cobra!</b><span>Cuidado onde pisa</span></button>
+        <button class="fala" data-fala="mentira"><b>É mentira!</b><span>Volta todo mundo pra festa</span></button>
+      </div>
+    </section>
+
+    <section class="faca" id="faca-parte" aria-labelledby="h-faca">
+      <div class="faca-in">
+        <div>
+          <h2 id="h-faca">Quer dançar<br>com a gente?</h2>
+          <p>Ensaios, figurino, viagens e muita festa. Preencha a inscrição para a próxima temporada e a gente chama você para conversar.</p>
+        </div>
+        <div>
+          <a class="btn btn-fogo" id="btn-inscricao" href="#" target="_blank" rel="noopener">Fazer inscrição</a>
+          <p class="breve" id="inscricao-breve" hidden>Inscrições abrem em breve. Fique de olho no Instagram.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sorteios" id="sorteios" aria-labelledby="h-sorteios">
+      <div class="cab">
+        <h2 id="h-sorteios">Sorteios</h2>
+        <p>Rifas e sorteios que ajudam a B13 a pôr a quadrilha na rua.</p>
+      </div>
+      <ul class="lista-sorteios" id="lista-sorteios"></ul>
+      <p class="vazio" id="sorteios-vazio" hidden>Nenhum sorteio no momento. Os próximos são anunciados no <a href="https://www.instagram.com/quadrilha.b13/">Instagram da B13</a>.</p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="rodape-in">
+      <div>
+        <a class="marca" href="#topo"><img src="img/logo-b13.png" alt="">Quadrilha B13</a>
+        <small>Quadrilha junina da categoria roça, de Campos dos Goytacazes (RJ). © <span id="ano"></span></small>
+      </div>
+      <ul>
+        <li><a id="link-instagram" href="https://www.instagram.com/quadrilha.b13/">Instagram</a></li>
+        <li><a id="link-whatsapp" href="#">WhatsApp</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <dialog class="tela" id="tela" aria-label="Foto ampliada">
+    <img id="tela-img" alt="">
+    <button class="ctl ant" id="ant" aria-label="Foto anterior">‹</button>
+    <button class="ctl prox" id="prox" aria-label="Próxima foto">›</button>
+    <button class="ctl fechar" id="fechar" aria-label="Fechar">✕</button>
+  </dialog>
+
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="grito" id="grito" aria-hidden="true"><span></span></div>
+  <p class="sr" aria-live="polite" id="anuncio"></p>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

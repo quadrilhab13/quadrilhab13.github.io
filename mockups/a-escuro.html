@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup A — Noite de arraiá | Quadrilha B13</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Work+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --anil:#15173a;      /* céu de São João */
+    --anil-2:#1e2150;
+    --brasa:#f28c1b;     /* laranja do B */
+    --fogo:#e1261c;      /* vermelho da logo */
+    --azul:#2f5fd0;      /* azul do 1 */
+    --palha:#f3dfb3;     /* juta clara */
+    --texto:#efe6d4;
+    --apagado:#a9a3b8;
+    --display:"Alfa Slab One", Georgia, serif;
+    --corpo:"Work Sans", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--corpo);color:var(--texto);line-height:1.6;
+    background:
+      radial-gradient(900px 600px at 70% 115%, rgba(242,140,27,.28), transparent 60%),
+      radial-gradient(2px 2px at 12% 18%, #fff8 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 33% 9%, #fff6 50%, transparent 51%),
+      radial-gradient(2px 2px at 58% 22%, #fff5 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 81% 12%, #fff7 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 91% 30%, #fff5 50%, transparent 51%),
+      var(--anil);
+    background-attachment:fixed;
+  }
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--brasa);outline-offset:3px;border-radius:4px}
+  .wrap{width:min(72rem,100% - 2.5rem);margin-inline:auto}
+
+  /* nav */
+  .nav{position:sticky;top:0;z-index:10;background:rgba(21,23,58,.85);backdrop-filter:blur(10px);border-bottom:1px solid #ffffff14}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:4.25rem;gap:1rem}
+  .marca{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-family:var(--display);font-size:1.2rem}
+  .marca img{width:2.6rem;height:2.6rem;object-fit:contain}
+  .nav ul{display:flex;gap:1.6rem;list-style:none;font-weight:500}
+  .nav ul a{text-decoration:none;color:var(--apagado)}
+  .nav ul a:hover{color:var(--texto)}
+  .btn{white-space:nowrap;display:inline-block;text-decoration:none;font-weight:700;padding:.85rem 1.5rem;border-radius:.4rem;border:2px solid transparent;transition:transform .2s, background-color .2s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-fogo{background:var(--brasa);color:#2a1300}
+  .btn-fogo:hover{background:#ffa23f}
+  .btn-linha{border-color:#ffffff40;color:var(--texto)}
+  .btn-linha:hover{border-color:var(--palha)}
+  .nav .btn{padding:.55rem 1.1rem}
+
+  /* bandeirinhas penduradas */
+  .varal{display:block;width:100%;height:90px}
+
+  /* hero */
+  .hero{position:relative;padding:1rem 0 5rem;overflow:hidden}
+  .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:3rem}
+  .hero h1{font-family:var(--display);font-weight:400;font-size:clamp(2.6rem,6.4vw,5.2rem);line-height:.98;color:var(--palha);text-wrap:balance}
+  .hero p{max-width:34rem;margin-top:1.4rem;font-size:1.12rem;color:var(--apagado)}
+  .fatos{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.6rem;list-style:none}
+  .fatos li{border:1px solid #ffffff26;border-radius:999px;padding:.3rem .9rem;font-size:.92rem}
+  .acoes{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+  .logo-palco{position:relative;display:grid;place-items:center}
+  .logo-palco::before{content:"";position:absolute;inset:8% 6%;border-radius:50%;
+    background:radial-gradient(circle, rgba(242,140,27,.45), rgba(225,38,28,.12) 55%, transparent 70%);
+    filter:blur(10px);animation:chama 4s ease-in-out infinite alternate}
+  .logo-palco img{position:relative;width:min(100%,30rem);filter:drop-shadow(0 30px 40px #0008);animation:entra 1s cubic-bezier(.2,.9,.3,1.2) both}
+  @keyframes chama{from{opacity:.75;transform:scale(.97)}to{opacity:1;transform:scale(1.03)}}
+  @keyframes entra{from{opacity:0;transform:translateY(30px) rotate(-4deg)}to{opacity:1;transform:none}}
+
+  /* agenda */
+  .agenda{padding:5rem 0 6rem;background:linear-gradient(#0000,#0e0f29 30%)}
+  .agenda h2{font-family:var(--display);font-weight:400;font-size:clamp(2rem,4.5vw,3.2rem);color:var(--palha)}
+  .agenda .sub{color:var(--apagado);margin-top:.5rem;max-width:40rem}
+  .cartazes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem;margin-top:2.6rem}
+  .cartaz{background:var(--palha);color:#2b1a10;padding:1.4rem 1.4rem 1.6rem;border-radius:2px;
+    box-shadow:0 18px 30px -12px #000a;position:relative}
+  .cartaz:nth-child(1){transform:rotate(-1.2deg)}
+  .cartaz:nth-child(2){transform:rotate(.8deg)}
+  .cartaz:nth-child(3){transform:rotate(-.5deg)}
+  .cartaz::before{content:"";position:absolute;top:-10px;left:50%;width:70px;height:22px;transform:translateX(-50%) rotate(-3deg);background:#fff6;}
+  .data{display:flex;align-items:baseline;gap:.6rem;border-bottom:2px dashed #2b1a1040;padding-bottom:.8rem}
+  .data .dia{font-family:var(--display);font-size:3.4rem;line-height:1;color:var(--fogo)}
+  .data .mes{font-family:var(--display);font-size:1.3rem}
+  .data .sem{margin-left:auto;font-weight:700;color:#6b5240}
+  .cartaz h3{font-size:1.2rem;margin-top:.9rem;line-height:1.3}
+  .cartaz .local{margin-top:.4rem;color:#5c4535}
+  .exemplo{display:inline-block;margin-top:.9rem;font-size:.8rem;background:#2b1a10;color:var(--palha);padding:.1rem .5rem;border-radius:3px}
+  .cartaz.passou{opacity:.5;filter:grayscale(.6)}
+  .nota{margin-top:2rem;color:var(--apagado);font-size:.9rem}
+
+  @media (max-width:820px){
+    .nav ul{display:none}
+    .marca{font-size:1rem}
+    .hero .wrap{grid-template-columns:1fr;gap:1rem}
+    .logo-palco{order:-1}
+    .logo-palco img{width:min(78%,20rem)}
+    .cartazes{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+  <nav class="nav" aria-label="Principal">
+    <div class="wrap">
+      <a class="marca" href="#"><img src="../img/logo-b13.png" alt="">Quadrilha B13</a>
+      <ul>
+        <li><a href="#">História</a></li>
+        <li><a href="#agenda">Agenda</a></li>
+        <li><a href="#">Galeria</a></li>
+        <li><a href="#">Faça parte</a></li>
+      </ul>
+      <a class="btn btn-fogo" href="#agenda">Ver agenda</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <svg class="varal" id="varal" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <div class="wrap">
+      <div>
+        <h1>Cinco anos levando a roça pro arraiá</h1>
+        <p>Somos uma quadrilha junina da categoria roça, de Campos dos Goytacazes. Arte, dança e cultura em cada passo, de uma temporada para a outra.</p>
+        <ul class="fatos">
+          <li>Categoria roça</li>
+          <li>Campos dos Goytacazes, RJ</li>
+          <li>Temporada 2026</li>
+        </ul>
+        <div class="acoes">
+          <a class="btn btn-fogo" href="#agenda">Ver agenda</a>
+          <a class="btn btn-linha" href="#">Quero dançar</a>
+        </div>
+      </div>
+      <div class="logo-palco"><img src="../img/logo-b13.png" alt="Logo da Quadrilha B13: brasão de juta com sanfona, bandeirinhas e coração"></div>
+    </div>
+  </header>
+
+  <section class="agenda" id="agenda">
+    <div class="wrap">
+      <h2>Onde a gente vai dançar</h2>
+      <p class="sub">Apresentações, concursos e festas confirmadas para a temporada.</p>
+      <div class="cartazes">
+        <article class="cartaz">
+          <div class="data"><span class="dia">13</span><span class="mes">jun</span><span class="sem">sáb, 20h</span></div>
+          <h3>Arraiá de abertura da temporada</h3>
+          <p class="local">Praça São Salvador, Campos</p>
+          <span class="exemplo">Exemplo</span>
+        </article>
+        <article class="cartaz">
+          <div class="data"><span class="dia">20</span><span class="mes">jun</span><span class="sem">sáb, 21h</span></div>
+          <h3>Concurso municipal de quadrilhas</h3>
+          <p class="local">Ginásio do Farol, Campos</p>
+          <span class="exemplo">Exemplo</span>
+        </article>
+        <article class="cartaz passou">
+          <div class="data"><span class="dia">30</span><span class="mes">mai</span><span class="sem">sáb, 19h</span></div>
+          <h3>Ensaio aberto (já passou)</h3>
+          <p class="local">Quadra do bairro</p>
+          <span class="exemplo">Exemplo</span>
+        </article>
+      </div>
+      <p class="nota">Mockup A: as datas são de exemplo. Eventos que já aconteceram ficam esmaecidos.</p>
+    </div>
+  </section>
+
+<script>
+  // bandeirinhas penduradas em curva, nas cores da logo
+  const cores = ["#e1261c","#f28c1b","#3aa935","#2f5fd0","#7b2d8e","#f6c21c"];
+  const svg = document.getElementById("varal");
+  const ns = "http://www.w3.org/2000/svg";
+  const y = x => 14 + 34 * Math.sin(Math.PI * ((x % 400) / 400)); // 3 curvas
+  let d = "M0 " + y(0);
+  for (let x = 10; x <= 1200; x += 10) d += " L" + x + " " + y(x === 1200 ? 1199.9 : x);
+  const fio = document.createElementNS(ns, "path");
+  fio.setAttribute("d", d); fio.setAttribute("fill","none"); fio.setAttribute("stroke","#f3dfb388"); fio.setAttribute("stroke-width","1.5");
+  svg.appendChild(fio);
+  for (let i = 0, x = 20; x < 1190; x += 34, i++) {
+    const t = document.createElementNS(ns, "polygon");
+    const top = y(x);
+    t.setAttribute("points", `${x-13},${top} ${x+13},${top} ${x+13},${top+30} ${x},${top+20} ${x-13},${top+30}`);
+    t.setAttribute("fill", cores[i % cores.length]);
+    svg.appendChild(t);
+  }
+</script>
+</body>
+</html>

@@ -182,6 +182,10 @@
   .linha .ano{font-weight:800;font-size:1.1rem;color:var(--a1);font-variant-numeric:tabular-nums}
   .linha h3{font-size:1.4rem;line-height:1.2;margin-top:.2rem}
   .linha p{margin-top:.4rem;color:var(--creme-2);max-width:34rem}
+  .linha .premio{display:inline-flex;align-items:center;gap:.5rem;margin-top:.8rem;padding:.3rem .85rem .3rem .4rem;border-radius:999px;
+    font-size:.9rem;font-weight:600;color:var(--a1);background:rgba(var(--brilho),.12);border:1px solid rgba(var(--brilho),.45)}
+  .linha .premio svg{width:1.3rem;height:1.3rem;flex:none}
+  .linha li:has(.premio)::before{background:var(--a2);box-shadow:0 0 0 4px rgba(var(--brilho),.4),0 0 18px rgba(var(--brilho),.7)}
 
   /* ---------- agenda ---------- */
   .agenda{padding:6rem 0 7rem}
@@ -387,7 +391,7 @@
       <div class="historia-in">
         <div>
           <h2 id="h-historia">Nossa<br>história</h2>
-          <p>Da categoria roça, de Campos dos Goytacazes para os arraiás da região. Uma temporada de cada vez.</p>
+          <p>Desde 2022 na categoria roça, em Campos dos Goytacazes. Cada temporada tem um tema novo, e três delas terminaram com o prêmio de melhor quadrilha da categoria no município.</p>
           <ul class="numeros" id="numeros"></ul>
         </div>
         <ol class="linha" id="linha"></ol>

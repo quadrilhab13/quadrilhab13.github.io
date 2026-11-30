@@ -20,7 +20,7 @@ export const LINKS = {
 // ---------- Topo do site ----------
 export const SITE = {
   titulo: "Cinco anos levando a roça pro arraiá",
-  intro: "Somos a Quadrilha B13, da categoria roça, de Campos dos Goytacazes. Arte, dança e cultura em cada passo.",
+  intro: "Somos a Quadrilha B13, da categoria roça, de Campos dos Goytacazes. Três vezes eleita a melhor quadrilha da categoria no município.",
 };
 
 // ---------- Tema da temporada ----------
@@ -38,7 +38,7 @@ export const TEMA = {
   complemento: "e os Encantos do Sertão",
   cartaz: "img/tema-2026-maria-bonita.png",
   cartazAlt: "Cartaz do tema: Maria Bonita sorridente, de chapéu de couro com corações, sentada num caixote entre mandacarus",
-  chamada: "Ela não pediu licença ao sertão para ser livre. Em 2026, a B13 levou essa coragem para o arraiá.",
+  chamada: "Ela não pediu licença ao sertão para ser livre. Em 2026, essa coragem deu à B13 o prêmio de melhor quadrilha da categoria roça em Campos.",
   texto: [
     "Maria Gomes de Oliveira nasceu no sertão da Bahia e entrou para a história como Maria Bonita, a primeira mulher a seguir o bando de Lampião. Num tempo em que a vida de uma moça da roça já vinha decidida, ela escolheu a estrada.",
     "No nosso arraiá, o sertão é seco mas não é triste: tem mandacaru, céu azul de doer, sanfona puxando o xaxado e chapéu de couro enfeitado de coração. Cada marcação conta um pedaço dessa travessia, da roça até a lenda.",
@@ -62,18 +62,19 @@ export const TEMA = {
 // ---------- Nossa história ----------
 // Números da faixa de destaque. Só aparecem os que tiverem valor.
 export const NUMEROS = [
-  { valor: "5", rotulo: "anos de tradição" },
+  { valor: "5", rotulo: "temporadas, desde 2022" },
   { valor: "[[?]]", rotulo: "apresentações" },
-  { valor: "[[?]]", rotulo: "títulos" },
+  { valor: "3", rotulo: "vezes melhor quadrilha da categoria roça em Campos" },
 ];
 
 // Linha do tempo, da mais antiga para a mais nova. Só aparecem os itens preenchidos.
+// premio (opcional): aparece como selo dourado embaixo do texto.
 export const HISTORIA = [
-  { ano: "[[ANO]]", titulo: "[[Como a B13 começou]]", texto: "[[A PREENCHER]]" },
-  { ano: "2023", titulo: "[[Tema / conquista de 2023]]", texto: "[[A PREENCHER]]" },
-  { ano: "2024", titulo: "[[Tema / conquista de 2024]]", texto: "[[A PREENCHER]]" },
-  { ano: "2025", titulo: "[[Tema / conquista de 2025]]", texto: "[[A PREENCHER]]" },
-  { ano: "2026", titulo: "Maria Bonita e os Encantos do Sertão", texto: "A temporada em que a B13 levou o sertão e a coragem de Maria Bonita para a quadra." },
+  { ano: "2022", titulo: "Nasce a Quadrilha B13", texto: "A primeira temporada da B13, na categoria roça, em Campos dos Goytacazes." },
+  { ano: "2023", titulo: "A Magia do Circo", texto: "O picadeiro chegou ao arraiá no segundo ano da quadrilha.", premio: "Melhor quadrilha da categoria roça em Campos dos Goytacazes" },
+  { ano: "2024", titulo: "O Amor de São João", texto: "Uma temporada sobre o santo mais festeiro do São João.", premio: "Melhor quadrilha da categoria roça em Campos dos Goytacazes" },
+  { ano: "2025", titulo: "No Compasso da Sanfona", texto: "O fole da sanfona puxou o passo da quadrilha do começo ao fim." },
+  { ano: "2026", titulo: "Maria Bonita e os Encantos do Sertão", texto: "A B13 levou o sertão e a coragem de Maria Bonita para a quadra.", premio: "Melhor quadrilha da categoria roça em Campos dos Goytacazes" },
 ];
 
 // ---------- Agenda ----------

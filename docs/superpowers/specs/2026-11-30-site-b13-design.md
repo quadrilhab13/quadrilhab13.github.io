@@ -10,6 +10,8 @@ Objetivo principal de quem chega pela bio: **conhecer o grupo (história/conquis
 - Construção: **HTML único** (index.html com CSS/JS inline + pasta `img/`), sem framework, como o exemplo.
 - Visual: **decidir vendo mockups** (passo 1).
 - Remover a seção do mascote Firula.
+- **Visual escolhido (30/11/2026): mockup C "Arraiá vivo"**, em tons escuros: céu que escurece com a rolagem, varal de bandeirinhas com física, fagulhas, contagem regressiva, agenda em carrossel, varal de fotos com tela cheia e seção "Faz a marcação" (Anarriê, Balancê, Olha a chuva, Olha a cobra, É mentira).
+- **Tema da temporada:** o site acompanha o tema do ano. Um bloco TEMA (nome, ano, cartaz, texto, cores, bandeirinhas, ornamento) reveste o site inteiro e alimenta a seção "Tema da temporada". Tema atual: Maria Bonita e os Encantos do Sertão (2026).
 
 ## Abordagens consideradas
 1. **HTML único (escolhida)** — zero build, hospedagem grátis, fácil de editar.

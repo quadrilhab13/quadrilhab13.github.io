@@ -14,7 +14,8 @@
 export const LINKS = {
   inscricao: "[[LINK DO FORMS DE INSCRIÇÃO]]",
   instagram: "https://www.instagram.com/quadrilha.b13/",
-  whatsapp: "[[LINK DO WHATSAPP, ex.: https://wa.me/5522999999999]]",
+  // WhatsApp de contato: o texto depois de ?text= já vem escrito na conversa
+  whatsapp: "https://wa.me/5522998325426?text=Ol%C3%A1%2C%20Quadrilha%20B13!%20Vim%20pelo%20site.",
 };
 
 // ---------- Topo do site ----------

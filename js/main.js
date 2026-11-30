@@ -138,8 +138,10 @@ $("lista-sorteios").append(...ativos.map(s => {
 $("lista-sorteios").hidden = !ativos.length; $("sorteios-vazio").hidden = !!ativos.length;
 
 if (linkValido(LINKS.instagram)) document.querySelectorAll('a[href^="https://www.instagram.com"]').forEach(a => { a.href = LINKS.instagram; });
-if (linkValido(LINKS.whatsapp)) $("link-whatsapp").href = LINKS.whatsapp;
-else { $("link-whatsapp").parentElement.hidden = true; faltando.push("LINKS.whatsapp"); }
+if (linkValido(LINKS.whatsapp)) {
+  $("link-whatsapp").href = $("btn-whatsapp").href = LINKS.whatsapp;
+  $("btn-whatsapp").hidden = false;
+} else { $("link-whatsapp").parentElement.hidden = true; faltando.push("LINKS.whatsapp"); }
 $("ano").textContent = hoje.getFullYear();
 if (faltando.length) console.info("Quadrilha B13 — a preencher ou corrigir em js/dados.js:\n- " + faltando.join("\n- "));
 

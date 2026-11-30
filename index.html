@@ -272,7 +272,11 @@
                linear-gradient(160deg,rgba(var(--cartao),.9),rgba(8,8,22,.95)) padding-box,
                linear-gradient(140deg,var(--a1),var(--a3) 50%,var(--a4)) border-box}
   .faca-in p{margin-top:1rem;max-width:34rem;color:var(--creme-2)}
-  .breve{font-weight:700;color:var(--a1)}
+  .breve{font-weight:700;color:var(--a1);max-width:22rem}
+  .contato{display:flex;flex-direction:column;align-items:flex-start;gap:1rem}
+  .btn-zap{color:#eafff1;background:rgba(37,211,102,.14);border:1.5px solid #25d366;padding:.75rem 1.3rem .75rem 1rem}
+  .btn-zap svg{width:1.5rem;height:1.5rem;color:#25d366;flex:none}
+  .btn-zap:hover{background:rgba(37,211,102,.26);box-shadow:0 10px 30px -12px rgba(37,211,102,.7)}
 
   /* ---------- sorteios ---------- */
   .sorteios{padding:4rem 0 6rem}
@@ -435,9 +439,13 @@
           <h2 id="h-faca">Quer dançar<br>com a gente?</h2>
           <p>Ensaios, figurino, viagens e muita festa. Preencha a inscrição para a próxima temporada e a gente chama você para conversar.</p>
         </div>
-        <div>
+        <div class="contato">
           <a class="btn btn-fogo" id="btn-inscricao" href="#" target="_blank" rel="noopener">Fazer inscrição</a>
           <p class="breve" id="inscricao-breve" hidden>As inscrições para a próxima temporada ainda não abriram. O aviso sai primeiro no Instagram.</p>
+          <a class="btn btn-zap" id="btn-whatsapp" href="#" target="_blank" rel="noopener" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.5-.5-1-1.1-1.3-1.7-.1-.2 0-.4.1-.5l.4-.4.2-.4v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.6.6-.9 1.3-.9 2.1.1.9.4 1.8 1 2.6 1.1 1.6 2.4 2.9 4.1 3.7 1.5.7 2.1.7 2.9.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>
+            Falar com a B13 no WhatsApp
+          </a>
         </div>
       </div>
     </section>

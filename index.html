@@ -336,7 +336,27 @@
     .enc-ano{writing-mode:horizontal-tb;transform:none;border-bottom:2px dashed rgba(255,255,255,.22);justify-items:start;padding:1.6rem 1.8rem 1.2rem}
     .carimbo{top:1.4rem;right:1.2rem;font-size:.9rem}
   }
-  @media (max-width:420px){ .nav .btn-fogo{display:none} }
+  @media (max-width:420px){ .nav .btn{padding:.5rem .9rem;font-size:.92rem} .marca{font-size:.95rem} .marca img{width:1.9rem;height:1.9rem} }
+
+  /* ---------- contratar ---------- */
+  .contratar{padding:5rem 0}
+  .contratar-in{width:var(--largura);margin-inline:auto;display:grid;grid-template-columns:1fr 1fr;border-radius:2rem;overflow:hidden;
+    background:rgba(var(--cartao),.75);border:1px solid rgba(255,255,255,.14)}
+  .contratar-foto{position:relative;margin:0;min-height:24rem}
+  .contratar-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .contratar-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 55%,rgba(var(--cartao),.95))}
+  .contratar-txt{padding:clamp(2rem,5vw,3.5rem)}
+  .contratar-txt > p{margin-top:1rem;max-width:30rem;color:var(--creme-2)}
+  .contratar-txt > p.pede{font-weight:700;color:var(--creme)}
+  .contratar-lista{list-style:none;display:grid;gap:.45rem;margin-top:.6rem;color:var(--creme-2)}
+  .contratar-lista li::before{content:"";display:inline-block;width:.6rem;height:.75rem;margin-right:.65rem;background:var(--a1);
+    clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%)} /* bandeirinha no lugar da bolinha */
+  .contratar-txt .btn{margin-top:1.8rem}
+  @media (max-width:860px){
+    .contratar-in{grid-template-columns:1fr}
+    .contratar-foto{min-height:14rem}
+    .contratar-foto::after{background:linear-gradient(180deg,transparent 55%,rgba(var(--cartao),.95))}
+  }
   /* menos movimento: corta só o que se mexe sozinho; o que a pessoa pede clicando (marcação) continua */
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
@@ -356,9 +376,10 @@
       <li><a href="#agenda">Agenda</a></li>
       <li><a href="#galeria">Galeria</a></li>
       <li><a href="#faca-parte">Faça parte</a></li>
+      <li><a href="#contratar">Contratar</a></li>
     </ul>
     <div class="nav-dir">
-      <a class="btn btn-fogo" href="#agenda">Ver agenda</a>
+      <a class="btn btn-fogo" href="#contratar">Contratar</a>
       <button class="menu" id="menu" aria-expanded="false" aria-controls="menu-links"><span></span><b class="sr">Menu</b></button>
     </div>
   </nav>
@@ -451,6 +472,23 @@
         <p>Ensaios, arraiás e concursos das últimas temporadas. Arraste o varal e toque numa foto para ampliar.</p>
       </div>
       <ul class="fotos" id="fotos"></ul>
+    </section>
+
+    <section class="contratar" id="contratar" aria-labelledby="h-contratar">
+      <div class="contratar-in">
+        <figure class="contratar-foto"><img src="img/b13-foto-15.jpg" alt="" loading="lazy" decoding="async"></figure>
+        <div class="contratar-txt">
+          <h2 id="h-contratar">Leve a B13<br>para a sua festa</h2>
+          <p>Arraiá de escola, festa de empresa, condomínio ou evento da cidade: a B13 leva a quadrilha até você.</p>
+          <p class="pede">Para o orçamento, conte pra gente:</p>
+          <ul class="contratar-lista">
+            <li>a data e o horário</li>
+            <li>o local do evento</li>
+            <li>que tipo de festa é</li>
+          </ul>
+          <a class="btn btn-fogo" id="btn-contratar" href="https://www.instagram.com/quadrilha.b13/" target="_blank" rel="noopener">Pedir orçamento no WhatsApp</a>
+        </div>
+      </div>
     </section>
 
     <section class="marcacao" id="marcacao" aria-labelledby="h-marcacao">

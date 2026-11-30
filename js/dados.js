@@ -16,6 +16,8 @@ export const LINKS = {
   instagram: "https://www.instagram.com/quadrilha.b13/",
   // WhatsApp de contato: o texto depois de ?text= já vem escrito na conversa
   whatsapp: "https://wa.me/5522998325426?text=Ol%C3%A1%2C%20Quadrilha%20B13!%20Vim%20pelo%20site.",
+  // Botão "Contratar": abre o WhatsApp com o pedido de orçamento já escrito
+  contratar: "https://wa.me/5522998325426?text=Ol%C3%A1%2C%20Quadrilha%20B13!%20Quero%20contratar%20uma%20apresenta%C3%A7%C3%A3o.%0AData%20e%20hor%C3%A1rio%3A%20%0ALocal%3A%20%0ATipo%20de%20festa%3A%20",
 };
 
 // ---------- Topo do site ----------

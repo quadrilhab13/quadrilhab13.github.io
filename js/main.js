@@ -153,6 +153,10 @@ if (linkValido(LINKS.whatsapp)) {
   $("link-whatsapp").href = $("btn-whatsapp").href = LINKS.whatsapp;
   $("btn-whatsapp").hidden = false;
 } else { $("link-whatsapp").parentElement.hidden = true; faltando.push("LINKS.whatsapp"); }
+// contratar: link próprio com mensagem de orçamento; sem ele, usa o WhatsApp comum; sem nenhum, fica o Instagram
+const linkContratar = [LINKS.contratar, LINKS.whatsapp].find(linkValido);
+if (linkContratar) $("btn-contratar").href = linkContratar;
+else $("btn-contratar").textContent = "Pedir orçamento pelo Instagram";
 $("ano").textContent = hoje.getFullYear();
 if (faltando.length) console.info("Quadrilha B13 — a preencher ou corrigir em js/dados.js:\n- " + faltando.join("\n- "));
 

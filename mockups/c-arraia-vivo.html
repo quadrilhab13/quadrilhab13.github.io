@@ -160,9 +160,42 @@
   .grito.ativo span{animation:grita 1.5s cubic-bezier(.2,.9,.3,1.3) both}
   @keyframes palco{0%{opacity:0}12%{opacity:1}72%{opacity:1}100%{opacity:0}}
   @keyframes grita{0%{transform:scale(.5) rotate(-8deg)}25%{transform:scale(1.05) rotate(2deg)}70%{transform:scale(1)}100%{transform:scale(1.12)}}
-  /* balancê: a página toda dança */
-  body.balance .hero-in, body.balance .cab, body.balance .trilha, body.balance .falas{animation:balance .45s ease-in-out 4}
-  @keyframes balance{25%{transform:translateX(-14px) rotate(-1.2deg)}75%{transform:translateX(14px) rotate(1.2deg)}}
+  /* balancê: a página dança em pares, uns para cada lado */
+  body.balance .cab, body.balance .hero-in{animation:balance .6s ease-in-out 4}
+  body.balance .fala:nth-child(odd), body.balance .ingresso:nth-child(odd), body.balance .polaroide:nth-child(odd){animation:balance .6s ease-in-out 4}
+  body.balance .fala:nth-child(even), body.balance .ingresso:nth-child(even), body.balance .polaroide:nth-child(even){animation:balance-volta .6s ease-in-out 4}
+  @keyframes balance{25%{transform:translate(-22px,-6px) rotate(-4deg)}75%{transform:translate(22px,-6px) rotate(4deg)}}
+  @keyframes balance-volta{25%{transform:translate(22px,-6px) rotate(4deg)}75%{transform:translate(-22px,-6px) rotate(-4deg)}}
+
+  /* ---------- foto de fundo do topo ---------- */
+  .hero-foto{position:absolute;inset:0;background:url("../img/b13-foto-06.jpg") center 35%/cover no-repeat;opacity:.22;
+    filter:saturate(.7) contrast(1.1);mix-blend-mode:luminosity;
+    -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 30%,#000 60%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 30%,#000 60%,transparent 100%)}
+
+  /* ---------- varal de fotos ---------- */
+  .galeria{position:relative;padding:6rem 0 5rem}
+  .fotos{display:flex;gap:2.2rem;overflow-x:auto;padding:3.2rem max(1.25rem,calc((100% - 70rem)/2)) 3rem;scrollbar-width:none;cursor:grab;
+    background:linear-gradient(rgba(255,240,215,.55),rgba(255,240,215,.55)) 0 3.1rem/100% 1.5px no-repeat local}
+  .fotos::-webkit-scrollbar{display:none}
+  .fotos.arrastando{cursor:grabbing}
+  .polaroide{flex:0 0 auto;position:relative;padding:.6rem .6rem 2.2rem;background:#f5ecdf;border-radius:3px;
+    box-shadow:0 22px 40px -14px rgba(0,0,0,.7);transform-origin:50% -1rem;
+    transform:rotate(calc(var(--r) + var(--balanco, 0deg)));transition:transform .6s cubic-bezier(.2,.9,.3,1.4)}
+  .polaroide:hover{transform:rotate(0deg) scale(1.04);z-index:2}
+  .polaroide::before{content:"";position:absolute;top:-1.1rem;left:50%;width:.7rem;height:1.8rem;transform:translateX(-50%);
+    background:linear-gradient(90deg,#8a5a34,#c48b55 50%,#8a5a34);border-radius:2px;box-shadow:0 2px 4px rgba(0,0,0,.4)}
+  .polaroide img{display:block;height:min(19rem,52vw);width:auto;max-width:78vw;object-fit:cover;border-radius:1px;pointer-events:none}
+  .polaroide button{position:absolute;inset:0;width:100%;height:100%;cursor:zoom-in}
+
+  /* tela cheia */
+  .tela{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh;color:var(--creme)}
+  .tela::backdrop{background:rgba(4,3,14,.88);backdrop-filter:blur(8px)}
+  .tela[open]{display:grid;place-items:center}
+  .tela img{max-width:min(92vw,80rem);max-height:84vh;border-radius:.6rem;box-shadow:0 30px 80px rgba(0,0,0,.6);animation:surge .45s cubic-bezier(.2,.9,.3,1.2)}
+  .tela .ctl{position:fixed;top:50%;transform:translateY(-50%);width:3.2rem;height:3.2rem;border-radius:50%;background:rgba(255,255,255,.12);font-size:1.6rem;font-weight:800}
+  .tela .ctl:hover{background:rgba(255,138,61,.45)}
+  .tela .ant{left:1rem}.tela .prox{right:1rem}
+  .tela .fechar{position:fixed;top:1rem;right:1rem;transform:none;font-size:1.2rem}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
   @media (max-width:860px){
@@ -173,9 +206,9 @@
     .logo{width:min(72%,19rem)}
     .dica{top:160px;left:1.25rem;right:auto}
   }
+  /* menos movimento: corta só o que se mexe sozinho; o que a pessoa pede clicando (marcação) continua */
   @media (prefers-reduced-motion:reduce){
-    *,*::before,*::after{animation:none!important;transition:none!important}
-    h1 .p{opacity:1}
+    h1 .p,.intro,.contagem,.acoes,.aura,.flutua,.logo,.estrelas,.btn-fogo,.pulso,.dica{animation:none!important}
   }
 </style>
 </head>
@@ -187,13 +220,14 @@
     <ul>
       <li><a href="#">História</a></li>
       <li><a href="#agenda">Agenda</a></li>
-      <li><a href="#">Galeria</a></li>
+      <li><a href="#galeria">Galeria</a></li>
       <li><a href="#">Faça parte</a></li>
     </ul>
     <a class="btn btn-fogo" href="#agenda">Ver agenda</a>
   </nav>
 
   <header class="hero" id="hero">
+    <div class="hero-foto" aria-hidden="true"></div>
     <canvas id="fagulhas" aria-hidden="true"></canvas>
     <canvas id="varal" aria-label="Varal de bandeirinhas: arraste para balançar"></canvas>
     <p class="dica" aria-hidden="true">Puxe o varal</p>
@@ -222,6 +256,21 @@
     <div class="trilha" id="trilha"></div>
     <p class="nota">Mockup C: datas de exemplo, calculadas a partir de hoje para a contagem funcionar.</p>
   </section>
+
+  <section class="galeria" id="galeria">
+    <div class="cab">
+      <h2>A família<br>B13</h2>
+      <p>Ensaios, arraiás e concursos das últimas temporadas. Arraste o varal e toque numa foto para ampliar.</p>
+    </div>
+    <div class="fotos" id="fotos"></div>
+  </section>
+
+  <dialog class="tela" id="tela" aria-label="Foto ampliada">
+    <img id="tela-img" alt="">
+    <button class="ctl ant" id="ant" aria-label="Foto anterior">‹</button>
+    <button class="ctl prox" id="prox" aria-label="Próxima foto">›</button>
+    <button class="ctl fechar" id="fechar" aria-label="Fechar">✕</button>
+  </dialog>
 
   <section class="marcacao" id="marcacao">
     <div class="cab">
@@ -410,6 +459,34 @@
   addEventListener("pointermove", e => { if (arr) trilha.scrollLeft = arr.s - (e.clientX - arr.x); });
   addEventListener("pointerup", () => { if (arr) { arr = null; trilha.classList.remove("arrastando"); } });
 
+  /* ---------- varal de fotos ---------- */
+  const FOTOS = Array.from({ length: 14 }, (_, i) => `../img/b13-foto-${String(i + 1).padStart(2, "0")}.jpg`);
+  const fotos = document.getElementById("fotos");
+  fotos.innerHTML = FOTOS.map((src, i) => `<figure class="polaroide" style="--r:${[-3, 2.5, -1.5, 3, -2.5, 1.5][i % 6]}deg">
+      <img src="${src}" alt="Integrantes da Quadrilha B13, foto ${i + 1}" loading="lazy">
+      <button data-i="${i}" aria-label="Ampliar foto ${i + 1}"></button></figure>`).join("");
+  // arrastar + balanço pela velocidade
+  let arrF = null, ultX = 0, vel = 0, moveu = 0;
+  fotos.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse") return; arrF = { x: e.clientX, s: fotos.scrollLeft }; moveu = 0; fotos.classList.add("arrastando"); });
+  addEventListener("pointermove", e => { if (arrF) { moveu = Math.max(moveu, Math.abs(e.clientX - arrF.x)); fotos.scrollLeft = arrF.s - (e.clientX - arrF.x); } });
+  addEventListener("pointerup", () => { if (arrF) { arrF = null; fotos.classList.remove("arrastando"); } });
+  let ultS = fotos.scrollLeft;
+  fotos.addEventListener("scroll", () => { vel += (fotos.scrollLeft - ultS) * .15; ultS = fotos.scrollLeft; }, { passive: true });
+  (function balancaFotos() {
+    vel *= .9; const b = Math.max(-14, Math.min(14, -vel));
+    fotos.style.setProperty("--balanco", b.toFixed(2) + "deg"); // herdado por cada polaroide
+    requestAnimationFrame(balancaFotos);
+  })();
+  // tela cheia
+  const tela = document.getElementById("tela"), telaImg = document.getElementById("tela-img"); let atual = 0;
+  const mostra = i => { atual = (i + FOTOS.length) % FOTOS.length; telaImg.src = FOTOS[atual]; telaImg.alt = `Integrantes da Quadrilha B13, foto ${atual + 1}`; telaImg.style.animation = "none"; void telaImg.offsetWidth; telaImg.style.animation = ""; };
+  fotos.addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (!b || moveu > 6) return; mostra(+b.dataset.i); tela.showModal(); });
+  document.getElementById("ant").onclick = () => mostra(atual - 1);
+  document.getElementById("prox").onclick = () => mostra(atual + 1);
+  document.getElementById("fechar").onclick = () => tela.close();
+  tela.addEventListener("click", e => { if (e.target === tela) tela.close(); });
+  tela.addEventListener("keydown", e => { if (e.key === "ArrowLeft") mostra(atual - 1); if (e.key === "ArrowRight") mostra(atual + 1); });
+
   /* ---------- contagem regressiva ---------- */
   const relogio = document.getElementById("relogio");
   const proximo = AGENDA.find(ev => ev.quando > Date.now());
@@ -467,9 +544,10 @@
       grita("Anarriê!"); rajada = 1;
       for (let i = 0; i < 45; i++) confete.push({ x: -40 - Math.random() * 300, y: Math.random() * X.h, vx: 14 + Math.random() * 10, vy: (Math.random() - .5) * 2, g: -.01 + Math.random() * .02, atrito: 1, a: Math.random() * 6, va: (Math.random() - .5) * .4, cor: CORES[i % CORES.length] });
     },
-    balance() {
-      grita("Balancê!"); document.body.classList.remove("balance"); void document.body.offsetWidth; document.body.classList.add("balance");
-      setTimeout(() => document.body.classList.remove("balance"), 1900);
+    balance() { // começa quando o grito sai de cena, senão fica escondido atrás dele
+      grita("Balancê!"); clearTimeout(this.t1); clearTimeout(this.t2); document.body.classList.remove("balance");
+      this.t1 = setTimeout(() => { document.body.classList.add("balance"); rajada = .6; }, 1150);
+      this.t2 = setTimeout(() => document.body.classList.remove("balance"), 1150 + 2500);
     },
     chuva() { grita("Olha a chuva!"); chuva = true; fimChuva = performance.now() + 5000; },
     cobra() { grita("Olha a cobra!"); cobra = { x: -40, y: X.h * (.62 + Math.random() * .2), v: 6.5, alfa: 1, fuga: false }; },
@@ -495,7 +573,7 @@
     efeitos(t);
     requestAnimationFrame(quadro);
   }
-  if (reduz) { desenhaVaral(0); setInterval(() => { cordas.forEach(c => passo(c, 0)); desenhaVaral(0); efeitos(); }, 50); }
+  if (reduz) { desenhaVaral(0); setInterval(() => { const t = performance.now() / 1000; rajada *= .97; cordas.forEach(c => passo(c, t)); desenhaVaral(t); efeitos(t); }, 33); }
   else requestAnimationFrame(quadro);
 })();
 </script>

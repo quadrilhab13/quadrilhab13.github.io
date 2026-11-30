@@ -93,6 +93,7 @@ export const SORTEIOS = [];
 // ---------- Galeria ----------
 // Fotos na pasta img/. alt = descrição curta da foto (para quem usa leitor de tela).
 export const GALERIA = [
+  { src: "img/b13-foto-15.jpg", alt: "Integrantes da Quadrilha B13 reunidos à noite em frente ao painel com a logo, de figurino xadrez azul e branco" },
   { src: "img/b13-foto-06.jpg", alt: "A família B13 reunida à noite sob as bandeirinhas" },
   { src: "img/b13-foto-02.jpg", alt: "Casal da B13 em frente ao painel com a logo da quadrilha" },
   { src: "img/b13-foto-03.jpg", alt: "Roda de dança da B13 com fumaça no arraiá" },

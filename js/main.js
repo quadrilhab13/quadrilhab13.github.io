@@ -356,9 +356,19 @@ $("falas").addEventListener("click", e => {
 });
 
 /* ---------- laço principal ---------- */
-function monta() { V = null; montaVaral(); F = ajusta(cvF); X = ajusta(cvX); }
-monta();
-let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(monta, 150); });
+// Cada canvas se mede de novo sempre que o tamanho real dele muda. No Safari (iPhone) o código
+// roda antes do CSS ser aplicado e os canvas ainda medem 300x150; medir uma vez só deixava
+// varal, fagulhas e efeitos da marcação desenhando num cantinho errado.
+montaVaral(); F = ajusta(cvF); X = ajusta(cvX);
+const remede = { varal: montaVaral, fagulhas: () => { F = ajusta(cvF); }, fx: () => { X = ajusta(cvX); } };
+const tamanhos = new WeakMap();
+const observador = new ResizeObserver(entradas => entradas.forEach(({ target, contentRect: { width, height } }) => {
+  const antes = tamanhos.get(target);
+  if (antes && Math.round(antes.w) === Math.round(width) && Math.round(antes.h) === Math.round(height)) return;
+  tamanhos.set(target, { w: width, h: height });
+  if (width > 0 && height > 0) remede[target.id]();
+}));
+[cvV, cvF, cvX].forEach(c => observador.observe(c));
 let visivel = true;
 new IntersectionObserver(([e]) => { visivel = e.isIntersecting; }).observe(hero);
 function quadro(ms) {

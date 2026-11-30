@@ -6,38 +6,41 @@
 <title>Mockup C — Arraiá vivo | Quadrilha B13</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Cabin+Sketch:wght@700&display=swap" rel="stylesheet">
 <style>
   :root{
     --creme:#fff3df;
     --creme-2:#f3dcc0;
-    --brasa:#ff8a3d;
-    --rosa:#ff4e7e;
-    --roxo:#7b2d8e;
     --anil:#15173a;
-    --azul:#2f6bff;
     --fonte:"Bricolage Grotesque", system-ui, sans-serif;
     --p:0; /* progresso da rolagem: 0 = fim de tarde, 1 = noite */
+    /* ---- tudo abaixo é sobrescrito pelo TEMA da temporada (no script) ---- */
+    --a1:#ffd27a; --a2:#ff8a3d; --a3:#ff4e7e; --a4:#2f6bff;   /* degradê de destaque */
+    --c1:#07051a; --c2:#140a2e; --c3:#2a0d36; --c4:#4a1430; --c5:#6a2420; /* céu, de cima p/ baixo */
+    --n1:#030310; --n2:#120a22;                                   /* céu de noite */
+    --brilho:255,110,40; --brilho2:200,40,90;                     /* luz no horizonte (rgb) */
+    --cartao:30,22,70;                                            /* fundo dos cartões (rgb) */
+    --fonte-tema:"Cabin Sketch", var(--fonte);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{font-family:var(--fonte);color:var(--creme);line-height:1.55;background:var(--anil);overflow-x:hidden}
   a,button{color:inherit;font:inherit}
   button{cursor:pointer;border:0;background:none}
-  :focus-visible{outline:3px solid var(--brasa);outline-offset:3px;border-radius:6px}
+  :focus-visible{outline:3px solid var(--a2);outline-offset:3px;border-radius:6px}
 
   /* ---------- céu que vira noite ---------- */
   .ceu{position:fixed;inset:0;z-index:-1;pointer-events:none}
   .ceu div{position:absolute;inset:0}
-  /* crepúsculo escuro: vinho e roxo, com a brasa só no horizonte */
+  /* crepúsculo escuro, com a luz do tema só no horizonte */
   .tarde{background:
-      radial-gradient(90% 45% at 70% 108%, rgba(255,110,40,.45), transparent 65%),
-      radial-gradient(60% 40% at 15% 100%, rgba(200,40,90,.30), transparent 70%),
-      linear-gradient(180deg,#07051a 0%,#140a2e 35%,#2a0d36 62%,#4a1430 85%,#6a2420 100%)}
+      radial-gradient(90% 45% at 70% 108%, rgba(var(--brilho),.45), transparent 65%),
+      radial-gradient(60% 40% at 15% 100%, rgba(var(--brilho2),.30), transparent 70%),
+      linear-gradient(180deg,var(--c1) 0%,var(--c2) 35%,var(--c3) 62%,var(--c4) 85%,var(--c5) 100%)}
   .noite{opacity:calc(var(--p) * 1.25);
     background:
-      radial-gradient(120% 50% at 50% 118%, rgba(255,110,40,.22), transparent 60%),
-      linear-gradient(180deg,#030310 0%,#070820 50%,#120a22 100%)}
+      radial-gradient(120% 50% at 50% 118%, rgba(var(--brilho),.22), transparent 60%),
+      linear-gradient(180deg,var(--n1) 0%,var(--n1) 40%,var(--n2) 100%)}
   .estrelas{opacity:calc(var(--p) * 1.4 - .2);
     background-image:
       radial-gradient(1.6px 1.6px at 8% 12%,#fff 50%,transparent 51%),
@@ -67,8 +70,8 @@
   .btn{display:inline-flex;align-items:center;gap:.5rem;white-space:nowrap;text-decoration:none;font-weight:700;padding:.85rem 1.5rem;border-radius:999px;
     transition:transform .25s cubic-bezier(.2,.9,.3,1.3), box-shadow .25s}
   .btn:hover{transform:translateY(-2px) scale(1.03)}
-  .btn-fogo{color:#2a0e00;background:linear-gradient(120deg,#ffd27a,#ff8a3d 45%,#ff4e7e);background-size:200% 100%;
-    box-shadow:0 10px 30px -10px rgba(255,110,60,.8);animation:brilho 6s linear infinite}
+  .btn-fogo{color:#1e0e00;background:linear-gradient(120deg,var(--a1),var(--a2) 45%,var(--a3),var(--a1));background-size:200% 100%;
+    box-shadow:0 10px 30px -10px rgba(var(--brilho),.8);animation:brilho 6s linear infinite}
   @keyframes brilho{to{background-position:200% 0}}
   .btn-vidro{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(8px)}
   .nav .btn{padding:.55rem 1.1rem}
@@ -83,7 +86,7 @@
   @keyframes some{from{opacity:0;transform:translateY(-6px)}to{opacity:.75}}
   .hero-in{position:relative;z-index:1;width:min(70rem,100% - 2.5rem);margin-inline:auto;display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center}
   h1{font-weight:800;font-size:clamp(2.8rem,7.2vw,6.2rem);line-height:.95;letter-spacing:-.035em;font-variation-settings:"opsz" 96}
-  h1 .p{display:inline-block;background:linear-gradient(100deg,#fff3df 10%,#ffd27a 35%,#ff8a3d 55%,#ff4e7e 75%,#fff3df 95%);
+  h1 .p{display:inline-block;background:linear-gradient(100deg,#fff3df 10%,var(--a1) 35%,var(--a2) 55%,var(--a3) 75%,#fff3df 95%);
     background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
     animation:entra .9s cubic-bezier(.2,.8,.2,1) both, corre 9s linear infinite;animation-delay:calc(var(--i) * 70ms), 0s}
   @keyframes entra{from{opacity:0;transform:translateY(.5em) rotate(4deg);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
@@ -91,14 +94,18 @@
   .hero p.intro{max-width:32rem;margin-top:1.5rem;font-size:1.15rem;color:var(--creme-2);animation:entra 1s .7s both}
   .contagem{display:inline-flex;align-items:center;gap:.8rem;margin-top:1.8rem;padding:.55rem 1rem .55rem .6rem;border-radius:999px;text-decoration:none;
     background:rgba(10,8,30,.35);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px);animation:entra 1s .85s both}
-  .contagem .pulso{width:.7rem;height:.7rem;border-radius:50%;background:var(--brasa);box-shadow:0 0 0 0 rgba(255,138,61,.7);animation:pulso 1.6s infinite}
-  @keyframes pulso{to{box-shadow:0 0 0 12px rgba(255,138,61,0)}}
+  .contagem .pulso{width:.7rem;height:.7rem;border-radius:50%;background:var(--a2);box-shadow:0 0 0 0 rgba(var(--brilho),.7);animation:pulso 1.6s infinite}
+  @keyframes pulso{to{box-shadow:0 0 0 12px rgba(var(--brilho),0)}}
+  .selo-tema{display:inline-flex;align-items:center;gap:.6rem;margin-bottom:1.4rem;padding:.3rem .9rem .3rem .3rem;border-radius:999px;text-decoration:none;
+    font-size:.92rem;background:rgba(var(--cartao),.55);border:1px solid rgba(255,255,255,.16);animation:entra .8s both}
+  .selo-tema img{width:1.9rem;height:1.9rem;border-radius:50%;object-fit:cover}
+  .selo-tema b{font-weight:700;color:var(--a1)}
   .contagem b{font-variant-numeric:tabular-nums}
   .acoes{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem;animation:entra 1s 1s both}
 
   .palco{position:relative;display:grid;place-items:center;perspective:900px}
   .aura{position:absolute;width:115%;aspect-ratio:1;border-radius:50%;
-    background:conic-gradient(from 0deg,#ff4e7e,#ff8a3d,#ffd27a,#3aa935,#2f6bff,#7b2d8e,#ff4e7e);
+    background:conic-gradient(from 0deg,var(--a3),var(--a2),var(--a1),var(--a4),var(--a3));
     filter:blur(60px);opacity:.55;animation:gira 14s linear infinite}
   @keyframes gira{to{transform:rotate(1turn)}}
   .flutua{animation:flutua 6s ease-in-out infinite}
@@ -119,17 +126,17 @@
   .trilha.arrastando{cursor:grabbing;scroll-snap-type:none}
   .ingresso{flex:0 0 min(22rem,82vw);scroll-snap-align:start;position:relative;border-radius:1.6rem;padding:1.8rem;
     border:1.5px solid transparent;
-    background:linear-gradient(160deg,rgba(30,22,70,.82),rgba(18,14,45,.9)) padding-box,
-               linear-gradient(140deg,#ffd27a,#ff4e7e 40%,#7b2d8e 70%,#2f6bff) border-box;
+    background:linear-gradient(160deg,rgba(var(--cartao),.82),rgba(8,8,24,.9)) padding-box,
+               linear-gradient(140deg,var(--a1),var(--a3) 40%,var(--a2) 70%,var(--a4)) border-box;
     transition:transform .4s cubic-bezier(.2,.8,.2,1)}
   .ingresso:hover{transform:translateY(-8px) rotate(-1deg)}
   .ingresso .dia{font-size:5.5rem;font-weight:800;line-height:.85;letter-spacing:-.05em;
-    background:linear-gradient(180deg,#ffd27a,#ff6a4d);-webkit-background-clip:text;background-clip:text;color:transparent}
+    background:linear-gradient(180deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
   .ingresso .mes{font-size:1.2rem;font-weight:700;margin-top:.4rem}
   .ingresso h3{font-size:1.35rem;line-height:1.2;margin-top:1.4rem;font-weight:700}
   .ingresso .onde{color:var(--creme-2);margin-top:.4rem}
   .ingresso .hora{position:absolute;top:1.8rem;right:1.8rem;padding:.25rem .75rem;border-radius:999px;background:rgba(255,255,255,.1);font-weight:700}
-  .ingresso .falta{display:inline-block;margin-top:1.2rem;font-size:.9rem;color:#ffd27a}
+  .ingresso .falta{display:inline-block;margin-top:1.2rem;font-size:.9rem;color:var(--a1)}
   .ingresso.passou{filter:grayscale(.8);opacity:.45}
   .ingresso.passou .falta{color:var(--creme-2)}
   .exemplo{position:absolute;bottom:1.6rem;right:1.8rem;font-size:.75rem;opacity:.55}
@@ -141,21 +148,21 @@
   .marcacao .cab{align-items:start}
   .falas{width:min(70rem,100% - 2.5rem);margin:3rem auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(12.5rem,1fr));gap:1rem}
   .fala{position:relative;text-align:left;padding:1.5rem 1.4rem 1.3rem;border-radius:1.2rem;border:1.5px solid transparent;
-    background:linear-gradient(160deg,rgba(28,18,52,.9),rgba(12,9,30,.95)) padding-box,
-               linear-gradient(140deg,rgba(255,210,122,.55),rgba(255,78,126,.35) 50%,rgba(47,107,255,.35)) border-box;
+    background:linear-gradient(160deg,rgba(var(--cartao),.9),rgba(8,8,22,.95)) padding-box,
+               linear-gradient(140deg,var(--a1),var(--a3) 50%,var(--a4)) border-box;
     transition:transform .3s cubic-bezier(.2,.9,.3,1.3), background .3s}
   .fala:hover{transform:translateY(-4px) rotate(-1deg)}
   .fala:active{transform:scale(.96)}
   .fala b{display:block;font-size:1.6rem;font-weight:800;letter-spacing:-.02em;line-height:1.1}
   .fala span{display:block;margin-top:.5rem;font-size:.92rem;color:var(--creme-2);opacity:.8}
-  .fala.usada{background:linear-gradient(160deg,rgba(70,30,40,.9),rgba(25,12,30,.95)) padding-box,
-               linear-gradient(140deg,#ffd27a,#ff4e7e 50%,#7b2d8e) border-box}
+  .fala.usada{background:linear-gradient(160deg,rgba(var(--brilho),.25),rgba(8,8,22,.95)) padding-box,
+               linear-gradient(140deg,var(--a1),var(--a2) 50%,var(--a3)) border-box}
   /* o grito ganha um palco próprio: fundo escurecido e desfocado, some sozinho */
   .grito{position:fixed;inset:0;z-index:35;display:grid;place-items:center;pointer-events:none;opacity:0;
     background:radial-gradient(circle at center, rgba(6,4,18,.55), rgba(6,4,18,.85));
     backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
     font-weight:800;font-size:clamp(3rem,12vw,9rem);letter-spacing:-.04em;text-align:center;padding:1rem}
-  .grito span{background:linear-gradient(100deg,#ffd27a,#ff8a3d,#ff4e7e);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .grito span{background:linear-gradient(100deg,var(--a1),var(--a2),var(--a3));-webkit-background-clip:text;background-clip:text;color:transparent}
   .grito.ativo{animation:palco 1.5s ease both}
   .grito.ativo span{animation:grita 1.5s cubic-bezier(.2,.9,.3,1.3) both}
   @keyframes palco{0%{opacity:0}12%{opacity:1}72%{opacity:1}100%{opacity:0}}
@@ -166,6 +173,37 @@
   body.balance .fala:nth-child(even), body.balance .ingresso:nth-child(even), body.balance .polaroide:nth-child(even){animation:balance-volta .6s ease-in-out 4}
   @keyframes balance{25%{transform:translate(-22px,-6px) rotate(-4deg)}75%{transform:translate(22px,-6px) rotate(4deg)}}
   @keyframes balance-volta{25%{transform:translate(22px,-6px) rotate(4deg)}75%{transform:translate(-22px,-6px) rotate(-4deg)}}
+
+  /* ---------- ornamento do tema no horizonte do topo ---------- */
+  .horizonte{position:absolute;left:0;right:0;bottom:0;height:min(34vh,15rem);z-index:0;pointer-events:none;display:none}
+  .horizonte svg{width:100%;height:100%;display:block}
+  [data-ornamento="mandacaru"] .horizonte.mandacaru{display:block}
+
+  /* ---------- tema da temporada ---------- */
+  .tema{position:relative;padding:7rem 0 6rem}
+  .tema-in{width:min(70rem,100% - 2.5rem);margin-inline:auto;display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(2rem,6vw,5rem);align-items:center}
+  .cartaz{position:relative;margin:0;transform:rotate(-3deg);transition:transform .6s cubic-bezier(.2,.9,.3,1.3)}
+  .cartaz:hover{transform:rotate(0deg) scale(1.02)}
+  .cartaz::before{content:"";position:absolute;inset:-12%;z-index:-1;border-radius:50%;
+    background:radial-gradient(closest-side,var(--a4),transparent);opacity:.45;filter:blur(30px)}
+  .cartaz::after{content:"";position:absolute;top:-.9rem;left:50%;width:6.5rem;height:1.8rem;transform:translateX(-50%) rotate(2deg);
+    background:rgba(255,243,223,.55);box-shadow:0 2px 6px rgba(0,0,0,.25)} /* fita crepe */
+  .cartaz img{display:block;width:100%;border-radius:.4rem;filter:drop-shadow(0 30px 30px rgba(0,0,0,.6))}
+  .tema-ano{color:var(--creme-2);font-size:1.05rem}
+  .tema-ano b{color:var(--a1);font-weight:700}
+  .tema-nome{font-family:var(--fonte-tema);font-weight:700;font-size:clamp(3rem,7.5vw,6rem);line-height:.92;margin-top:.6rem;
+    color:var(--creme);text-shadow:0 .06em 0 rgba(0,0,0,.35);text-wrap:balance}
+  .tema-nome small{display:block;font-size:.5em;line-height:1.05;margin-top:.25em;color:var(--a1)}
+  .tema-chamada{font-size:clamp(1.25rem,2.2vw,1.6rem);line-height:1.35;font-weight:600;margin-top:1.8rem;max-width:34rem;text-wrap:pretty}
+  .tema-texto p{max-width:36rem;margin-top:1rem;color:var(--creme-2);text-wrap:pretty}
+  .tema-itens{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:2.2rem}
+  .tema-itens div{border-top:2px solid var(--a2);padding-top:.7rem}
+  .tema-itens dt{font-weight:700}
+  .tema-itens dd{font-size:.94rem;color:var(--creme-2);margin-top:.2rem}
+  .troca-tema{width:min(70rem,100% - 2.5rem);margin:3.5rem auto 0;display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;font-size:.9rem;color:var(--creme-2)}
+  .troca-tema button{padding:.45rem 1rem;border-radius:999px;border:1px solid rgba(255,255,255,.25);font-weight:600}
+  .troca-tema button[aria-pressed="true"]{background:var(--creme);color:#1a1020;border-color:transparent}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.7s}
 
   /* ---------- foto de fundo do topo ---------- */
   .hero-foto{position:absolute;inset:0;background:url("../img/b13-foto-06.jpg") center 35%/cover no-repeat;opacity:.22;
@@ -193,7 +231,7 @@
   .tela[open]{display:grid;place-items:center}
   .tela img{max-width:min(92vw,80rem);max-height:84vh;border-radius:.6rem;box-shadow:0 30px 80px rgba(0,0,0,.6);animation:surge .45s cubic-bezier(.2,.9,.3,1.2)}
   .tela .ctl{position:fixed;top:50%;transform:translateY(-50%);width:3.2rem;height:3.2rem;border-radius:50%;background:rgba(255,255,255,.12);font-size:1.6rem;font-weight:800}
-  .tela .ctl:hover{background:rgba(255,138,61,.45)}
+  .tela .ctl:hover{background:rgba(var(--brilho),.45)}
   .tela .ant{left:1rem}.tela .prox{right:1rem}
   .tela .fechar{position:fixed;top:1rem;right:1rem;transform:none;font-size:1.2rem}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -205,10 +243,14 @@
     .palco{order:-1}
     .logo{width:min(72%,19rem)}
     .dica{top:160px;left:1.25rem;right:auto}
+    .tema-in{grid-template-columns:1fr}
+    .cartaz{width:min(82%,22rem);margin-inline:auto}
+    .tema-itens{grid-template-columns:1fr}
   }
   /* menos movimento: corta só o que se mexe sozinho; o que a pessoa pede clicando (marcação) continua */
   @media (prefers-reduced-motion:reduce){
-    h1 .p,.intro,.contagem,.acoes,.aura,.flutua,.logo,.estrelas,.btn-fogo,.pulso,.dica{animation:none!important}
+    h1 .p,.intro,.contagem,.acoes,.aura,.flutua,.logo,.estrelas,.btn-fogo,.pulso,.dica,.selo-tema{animation:none!important}
+    ::view-transition-old(root),::view-transition-new(root){animation:none}
   }
 </style>
 </head>
@@ -218,7 +260,7 @@
   <nav class="nav" aria-label="Principal">
     <a class="marca" href="#"><img src="../img/logo-b13.png" alt="">Quadrilha B13</a>
     <ul>
-      <li><a href="#">História</a></li>
+      <li><a href="#tema" id="nav-tema">Tema</a></li>
       <li><a href="#agenda">Agenda</a></li>
       <li><a href="#galeria">Galeria</a></li>
       <li><a href="#">Faça parte</a></li>
@@ -228,11 +270,27 @@
 
   <header class="hero" id="hero">
     <div class="hero-foto" aria-hidden="true"></div>
+    <div class="horizonte mandacaru" aria-hidden="true">
+      <svg viewBox="0 0 1200 240" preserveAspectRatio="xMidYMax slice">
+        <defs>
+          <symbol id="mc" viewBox="0 0 100 200"><path fill="currentColor" d="M42 200V40a8 8 0 0 1 16 0V200ZM42 124H26a8 8 0 0 1-8-8V78a6 6 0 0 1 12 0V112H42ZM58 104H74a8 8 0 0 0 8-8V56a6 6 0 0 0-12 0V92H58Z"/></symbol>
+        </defs>
+        <g style="color:#020b10" opacity=".9">
+          <use href="#mc" x="40" y="70" width="90" height="180"/>
+          <use href="#mc" x="150" y="140" width="50" height="100"/>
+          <use href="#mc" x="930" y="40" width="110" height="220"/>
+          <use href="#mc" x="1060" y="120" width="60" height="120"/>
+          <use href="#mc" x="560" y="170" width="34" height="68"/>
+          <path fill="currentColor" d="M0 240V218Q300 200 600 214T1200 208V240Z"/>
+        </g>
+      </svg>
+    </div>
     <canvas id="fagulhas" aria-hidden="true"></canvas>
     <canvas id="varal" aria-label="Varal de bandeirinhas: arraste para balançar"></canvas>
     <p class="dica" aria-hidden="true">Puxe o varal</p>
     <div class="hero-in">
       <div>
+        <a class="selo-tema" href="#tema"><img id="selo-img" src="" alt=""><span>Tema <span id="selo-ano"></span>: <b id="selo-nome"></b></span></a>
         <h1 id="titulo">Cinco anos levando a roça pro arraiá</h1>
         <p class="intro">Somos a Quadrilha B13, da categoria roça, de Campos dos Goytacazes. Arte, dança e cultura em cada passo.</p>
         <a class="contagem" href="#agenda"><span class="pulso"></span><span>Próxima apresentação em <b id="relogio">…</b></span></a>
@@ -247,6 +305,24 @@
       </div>
     </div>
   </header>
+
+  <section class="tema" id="tema" aria-labelledby="tema-nome">
+    <div class="tema-in">
+      <figure class="cartaz"><img id="tema-cartaz" src="" alt=""></figure>
+      <div>
+        <p class="tema-ano">Tema da temporada <b id="tema-ano"></b></p>
+        <h2 class="tema-nome" id="tema-nome"></h2>
+        <p class="tema-chamada" id="tema-chamada"></p>
+        <div class="tema-texto" id="tema-texto"></div>
+        <dl class="tema-itens" id="tema-itens"></dl>
+      </div>
+    </div>
+    <div class="troca-tema" role="group" aria-label="Teste de tema (só no mockup)">
+      <span>Mockup: veja o site inteiro mudar com o tema</span>
+      <button data-tema="mariaBonita" aria-pressed="true">Maria Bonita (2026)</button>
+      <button data-tema="classico" aria-pressed="false">Arraiá clássico</button>
+    </div>
+  </section>
 
   <section class="agenda" id="agenda">
     <div class="cab">
@@ -293,9 +369,86 @@
 <script>
 (() => {
   const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const CORES = ["#e1261c", "#ff8a3d", "#3aa935", "#2f6bff", "#7b2d8e", "#f6c21c"];
   const dpr = Math.min(devicePixelRatio || 1, 2);
   const raiz = document.documentElement;
+
+  /* ================================================================
+     TEMA DA TEMPORADA — no site final isto fica em js/dados.js.
+     Todo ano: troque o cartaz, o texto e as cores. O site inteiro
+     (céu, botões, cartões, bandeirinhas, ornamento) acompanha.
+     ================================================================ */
+  const TEMAS = {
+    mariaBonita: {
+      ano: 2026,
+      nome: "Maria Bonita",
+      complemento: "e os Encantos do Sertão",
+      cartaz: "../img/tema-2026-maria-bonita.png",
+      cartazAlt: "Cartaz do tema: Maria Bonita sorridente, de chapéu de couro com corações, sentada num caixote entre mandacarus",
+      chamada: "Ela não pediu licença ao sertão para ser livre. Em 2026, a B13 levou essa coragem para o arraiá.",
+      texto: [
+        "Maria Gomes de Oliveira nasceu no sertão da Bahia e entrou para a história como Maria Bonita, a primeira mulher a seguir o bando de Lampião. Num tempo em que a vida de uma moça da roça já vinha decidida, ela escolheu a estrada.",
+        "No nosso arraiá, o sertão é seco mas não é triste: tem mandacaru, céu azul de doer, sanfona puxando o xaxado e chapéu de couro enfeitado de coração. Cada marcação conta um pedaço dessa travessia, da roça até a lenda.",
+      ],
+      itens: [
+        ["No figurino", "Couro, chapéu de meia-lua com corações e o lenço azul no pescoço."],
+        ["Na música", "Xaxado e baião, os ritmos que o cangaço espalhou pelo Nordeste."],
+        ["No cenário", "Mandacaru, sol rachando a terra e o azul do céu do sertão."],
+      ],
+      ornamento: "mandacaru",
+      bandeiras: ["#35c4e8", "#f7c548", "#a8642f", "#2f9a2c", "#f3e6cf", "#1b6fa8"],
+      cores: { a1: "#f7c548", a2: "#e8893a", a3: "#c9542c", a4: "#35c4e8",
+               c1: "#02121a", c2: "#052733", c3: "#083a4a", c4: "#1d4a48", c5: "#6b4a1c",
+               n1: "#010a10", n2: "#06222c", brilho: "247,180,70", brilho2: "53,196,232", cartao: "8,40,52" },
+    },
+    classico: {
+      ano: 2027,
+      nome: "Arraiá clássico",
+      complemento: "a cara da B13 enquanto o tema novo não sai",
+      cartaz: "../img/logo-b13.png",
+      cartazAlt: "Logo da Quadrilha B13",
+      chamada: "O tema de 2027 ainda é segredo. Enquanto isso, o arraiá fica com as cores da casa.",
+      texto: ["Quando o tema for anunciado, esta seção ganha o cartaz, a história e as cores da nova temporada."],
+      itens: [],
+      ornamento: "",
+      bandeiras: ["#e1261c", "#ff8a3d", "#3aa935", "#2f6bff", "#7b2d8e", "#f6c21c"],
+      cores: { a1: "#ffd27a", a2: "#ff8a3d", a3: "#ff4e7e", a4: "#2f6bff",
+               c1: "#07051a", c2: "#140a2e", c3: "#2a0d36", c4: "#4a1430", c5: "#6a2420",
+               n1: "#030310", n2: "#120a22", brilho: "255,110,40", brilho2: "200,40,90", cartao: "30,22,70" },
+    },
+  };
+  const TEMA_ATUAL = "mariaBonita";
+
+  let CORES = [];
+  const $ = id => document.getElementById(id);
+  function aplicaTema(t) {
+    Object.entries(t.cores).forEach(([k, v]) => raiz.style.setProperty("--" + k, v));
+    raiz.dataset.ornamento = t.ornamento || "";
+    CORES = t.bandeiras;
+    $("selo-img").src = $("tema-cartaz").src = t.cartaz;
+    $("tema-cartaz").alt = t.cartazAlt;
+    $("selo-ano").textContent = $("tema-ano").textContent = t.ano;
+    $("selo-nome").textContent = t.nome;
+    $("nav-tema").textContent = "Tema " + t.ano;
+    const h = $("tema-nome"); h.textContent = t.nome;
+    if (t.complemento) { const s = document.createElement("small"); s.textContent = t.complemento; h.append(s); }
+    $("tema-chamada").textContent = t.chamada;
+    $("tema-texto").replaceChildren(...t.texto.map(p => Object.assign(document.createElement("p"), { textContent: p })));
+    $("tema-itens").replaceChildren(...t.itens.map(([dt, dd]) => {
+      const d = document.createElement("div");
+      d.append(Object.assign(document.createElement("dt"), { textContent: dt }), Object.assign(document.createElement("dd"), { textContent: dd }));
+      return d;
+    }));
+    $("tema-itens").hidden = !t.itens.length;
+  }
+  aplicaTema(TEMAS[TEMA_ATUAL]);
+  document.querySelector(".troca-tema").addEventListener("click", e => {
+    const b = e.target.closest("[data-tema]"); if (!b) return;
+    const troca = () => {
+      aplicaTema(TEMAS[b.dataset.tema]);
+      document.querySelectorAll(".troca-tema [data-tema]").forEach(x => x.setAttribute("aria-pressed", x === b));
+    };
+    document.startViewTransition && !reduz ? document.startViewTransition(troca) : troca();
+  });
 
   /* ---------- céu acompanha a rolagem ---------- */
   const ceu = () => {

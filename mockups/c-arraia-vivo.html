@@ -613,7 +613,7 @@
   addEventListener("pointerup", () => { if (arr) { arr = null; trilha.classList.remove("arrastando"); } });
 
   /* ---------- varal de fotos ---------- */
-  const FOTOS = Array.from({ length: 14 }, (_, i) => `../img/b13-foto-${String(i + 1).padStart(2, "0")}.jpg`);
+  const FOTOS = Array.from({ length: 14 }, (_, i) => `../img/b13-foto-${String(i + 1).padStart(2, "0")}.jpg`).filter(f => !f.includes("-12."));
   const fotos = document.getElementById("fotos");
   fotos.innerHTML = FOTOS.map((src, i) => `<figure class="polaroide" style="--r:${[-3, 2.5, -1.5, 3, -2.5, 1.5][i % 6]}deg">
       <img src="${src}" alt="Integrantes da Quadrilha B13, foto ${i + 1}" loading="lazy">

@@ -81,7 +81,7 @@ arrastaComMouse(trilha);
 const txt = $("contagem-txt"), relogio = $("relogio");
 const tic = () => {
   const dest = destaqueTopo(AGENDA, new Date());
-  if (!dest) { txt.textContent = "Nova agenda em breve"; return; }
+  if (!dest) { txt.textContent = "Agenda da próxima temporada em breve"; return; }
   if (dest.tipo === "hoje") {
     txt.textContent = `É hoje! ${dest.evento.titulo}` + (dest.evento.hora ? `, ${formatarHora(dest.evento.hora)}` : "");
     return;

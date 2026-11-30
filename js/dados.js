@@ -79,14 +79,10 @@ export const HISTORIA = [
 
 // ---------- Agenda ----------
 // Um evento por linha. Eventos que já passaram ficam apagadinhos sozinhos.
-// mapa (opcional): link do Google Maps. exemplo: true mostra o selo "exemplo" — apague antes de publicar.
+// mapa (opcional): link do Google Maps. Lista vazia [] = "A agenda da temporada sai em breve".
 // Modelo para copiar:
 //   { data: "2027-06-12", hora: "20:00", titulo: "Nome do arraiá", local: "Lugar, bairro", cidade: "Campos dos Goytacazes", mapa: "" },
-export const AGENDA = [
-  { data: "2027-06-05", hora: "20:00", titulo: "Arraiá de abertura da temporada", local: "Local a confirmar", cidade: "Campos dos Goytacazes", exemplo: true },
-  { data: "2027-06-12", hora: "21:00", titulo: "Concurso de quadrilhas", local: "Local a confirmar", cidade: "Campos dos Goytacazes", exemplo: true },
-  { data: "2027-06-26", hora: "20:30", titulo: "Festa junina de bairro", local: "Local a confirmar", cidade: "Campos dos Goytacazes", exemplo: true },
-];
+export const AGENDA = [];
 
 // ---------- Sorteios ----------
 // encerra: último dia do sorteio (nesse dia ele ainda aparece). Sem sorteio: deixe a lista vazia [].
@@ -108,7 +104,6 @@ export const GALERIA = [
   { src: "img/b13-foto-09.jpg", alt: "Integrantes da Quadrilha B13 em apresentação" },
   { src: "img/b13-foto-10.jpg", alt: "Integrantes da Quadrilha B13 em apresentação" },
   { src: "img/b13-foto-11.jpg", alt: "Integrantes da Quadrilha B13 em apresentação" },
-  // foto 12 fora até confirmar se o personagem é o mascote Firula
   { src: "img/b13-foto-13.jpg", alt: "Integrantes da Quadrilha B13 em apresentação" },
   { src: "img/b13-foto-14.jpg", alt: "Integrantes da Quadrilha B13 em apresentação" },
 ];

@@ -29,11 +29,15 @@
   /* ---------- céu que vira noite ---------- */
   .ceu{position:fixed;inset:0;z-index:-1;pointer-events:none}
   .ceu div{position:absolute;inset:0}
-  .tarde{background:linear-gradient(180deg,#2b1d63 0%,#8a2f7c 32%,#e8466c 58%,#ff8a3d 80%,#ffc46b 100%)}
+  /* crepúsculo escuro: vinho e roxo, com a brasa só no horizonte */
+  .tarde{background:
+      radial-gradient(90% 45% at 70% 108%, rgba(255,110,40,.45), transparent 65%),
+      radial-gradient(60% 40% at 15% 100%, rgba(200,40,90,.30), transparent 70%),
+      linear-gradient(180deg,#07051a 0%,#140a2e 35%,#2a0d36 62%,#4a1430 85%,#6a2420 100%)}
   .noite{opacity:calc(var(--p) * 1.25);
     background:
-      radial-gradient(120% 60% at 50% 115%, rgba(255,120,40,.35), transparent 60%),
-      linear-gradient(180deg,#05071d 0%,#0f1238 45%,#2a1748 100%)}
+      radial-gradient(120% 50% at 50% 118%, rgba(255,110,40,.22), transparent 60%),
+      linear-gradient(180deg,#030310 0%,#070820 50%,#120a22 100%)}
   .estrelas{opacity:calc(var(--p) * 1.4 - .2);
     background-image:
       radial-gradient(1.6px 1.6px at 8% 12%,#fff 50%,transparent 51%),
@@ -131,22 +135,34 @@
   .exemplo{position:absolute;bottom:1.6rem;right:1.8rem;font-size:.75rem;opacity:.55}
   .nota{width:min(70rem,100% - 2.5rem);margin:1rem auto 0;font-size:.9rem;opacity:.6}
 
-  /* ---------- marcação (surpresa) ---------- */
+  /* ---------- marcação: seção própria, efeitos temporários ---------- */
   #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
-  .marcacao{position:fixed;right:1.2rem;bottom:1.2rem;z-index:40;display:flex;flex-direction:column;align-items:end;gap:.6rem}
-  .marcacao .falas{display:flex;flex-direction:column;align-items:end;gap:.5rem;transform-origin:bottom right;transition:transform .35s cubic-bezier(.2,.9,.3,1.3),opacity .25s}
-  .marcacao:not(.aberta) .falas{transform:scale(.6) translateY(20px);opacity:0;pointer-events:none}
-  .fala{padding:.6rem 1.1rem;border-radius:999px;font-weight:700;background:rgba(20,14,50,.75);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(10px)}
-  .fala:hover{background:rgba(255,138,61,.35)}
-  .chamar{display:flex;align-items:center;gap:.6rem;padding:.8rem 1.2rem;border-radius:999px;font-weight:800;color:#2a0e00;
-    background:linear-gradient(120deg,#ffd27a,#ff8a3d);box-shadow:0 12px 30px -8px rgba(255,110,60,.7)}
-  .chamar svg{width:1.2rem;height:1.2rem}
-  .grito{position:fixed;inset:0;z-index:35;display:grid;place-items:center;pointer-events:none;
+  .marcacao{position:relative;padding:6rem 0 8rem}
+  .marcacao .cab{align-items:start}
+  .falas{width:min(70rem,100% - 2.5rem);margin:3rem auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(12.5rem,1fr));gap:1rem}
+  .fala{position:relative;text-align:left;padding:1.5rem 1.4rem 1.3rem;border-radius:1.2rem;border:1.5px solid transparent;
+    background:linear-gradient(160deg,rgba(28,18,52,.9),rgba(12,9,30,.95)) padding-box,
+               linear-gradient(140deg,rgba(255,210,122,.55),rgba(255,78,126,.35) 50%,rgba(47,107,255,.35)) border-box;
+    transition:transform .3s cubic-bezier(.2,.9,.3,1.3), background .3s}
+  .fala:hover{transform:translateY(-4px) rotate(-1deg)}
+  .fala:active{transform:scale(.96)}
+  .fala b{display:block;font-size:1.6rem;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+  .fala span{display:block;margin-top:.5rem;font-size:.92rem;color:var(--creme-2);opacity:.8}
+  .fala.usada{background:linear-gradient(160deg,rgba(70,30,40,.9),rgba(25,12,30,.95)) padding-box,
+               linear-gradient(140deg,#ffd27a,#ff4e7e 50%,#7b2d8e) border-box}
+  /* o grito ganha um palco próprio: fundo escurecido e desfocado, some sozinho */
+  .grito{position:fixed;inset:0;z-index:35;display:grid;place-items:center;pointer-events:none;opacity:0;
+    background:radial-gradient(circle at center, rgba(6,4,18,.55), rgba(6,4,18,.85));
+    backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
     font-weight:800;font-size:clamp(3rem,12vw,9rem);letter-spacing:-.04em;text-align:center;padding:1rem}
-  .grito span{background:linear-gradient(100deg,#ffd27a,#ff8a3d,#ff4e7e);-webkit-background-clip:text;background-clip:text;color:transparent;
-    filter:drop-shadow(0 10px 30px rgba(0,0,0,.4))}
-  .grito.ativo span{animation:grita 1.6s cubic-bezier(.2,.9,.3,1.3) both}
-  @keyframes grita{0%{opacity:0;transform:scale(.4) rotate(-8deg)}25%{opacity:1;transform:scale(1.05) rotate(2deg)}70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.15)}}
+  .grito span{background:linear-gradient(100deg,#ffd27a,#ff8a3d,#ff4e7e);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .grito.ativo{animation:palco 1.5s ease both}
+  .grito.ativo span{animation:grita 1.5s cubic-bezier(.2,.9,.3,1.3) both}
+  @keyframes palco{0%{opacity:0}12%{opacity:1}72%{opacity:1}100%{opacity:0}}
+  @keyframes grita{0%{transform:scale(.5) rotate(-8deg)}25%{transform:scale(1.05) rotate(2deg)}70%{transform:scale(1)}100%{transform:scale(1.12)}}
+  /* balancê: a página toda dança */
+  body.balance .hero-in, body.balance .cab, body.balance .trilha, body.balance .falas{animation:balance .45s ease-in-out 4}
+  @keyframes balance{25%{transform:translateX(-14px) rotate(-1.2deg)}75%{transform:translateX(14px) rotate(1.2deg)}}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
   @media (max-width:860px){
@@ -207,21 +223,23 @@
     <p class="nota">Mockup C: datas de exemplo, calculadas a partir de hoje para a contagem funcionar.</p>
   </section>
 
+  <section class="marcacao" id="marcacao">
+    <div class="cab">
+      <h2>Faz a<br>marcação</h2>
+      <p>Na quadrilha, quem manda é o marcador. Escolha um comando e veja o arraiá obedecer.</p>
+    </div>
+    <div class="falas" id="falas">
+      <button class="fala" data-fala="anarrie"><b>Anarriê!</b><span>Bate um vento no arraiá</span></button>
+      <button class="fala" data-fala="balance"><b>Balancê!</b><span>Todo mundo balança</span></button>
+      <button class="fala" data-fala="chuva"><b>Olha a chuva!</b><span>Corre que vai molhar</span></button>
+      <button class="fala" data-fala="cobra"><b>Olha a cobra!</b><span>Cuidado onde pisa</span></button>
+      <button class="fala" data-fala="mentira"><b>É mentira!</b><span>Volta todo mundo pra festa</span></button>
+    </div>
+  </section>
+
   <canvas id="fx" aria-hidden="true"></canvas>
   <div class="grito" id="grito" aria-hidden="true"><span></span></div>
   <p class="sr" aria-live="polite" id="anuncio"></p>
-
-  <div class="marcacao" id="marcacao">
-    <div class="falas" id="falas">
-      <button class="fala" data-fala="anarrie">Anarriê!</button>
-      <button class="fala" data-fala="chuva">Olha a chuva!</button>
-      <button class="fala" data-fala="mentira">É mentira!</button>
-    </div>
-    <button class="chamar" id="chamar" aria-expanded="false" aria-controls="falas">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 4v16"/><path d="M4 5h13l-3 4 3 4H4"/></svg>
-      Marcação
-    </button>
-  </div>
 
 <script>
 (() => {
@@ -404,17 +422,37 @@
   tic(); setInterval(tic, 1000);
 
   /* ---------- marcação: chuva, mentira, anarriê ---------- */
-  const cvX = document.getElementById("fx"); let X, chuva = false, gotas = [], confete = [];
+  const cvX = document.getElementById("fx"); let X, chuva = false, fimChuva = 0, gotas = [], confete = [], cobra = null;
   const montaX = () => { X = ajusta(cvX); };
-  function efeitos() {
+  function desenhaCobra(ctx, w, h, t) {
+    const c = cobra; c.x += c.v; if (c.fuga) c.alfa -= .04;
+    if (c.x - 600 > w || c.alfa <= 0) { cobra = null; return; }
+    ctx.save(); ctx.globalAlpha = Math.max(0, c.alfa);
+    const seg = 34, passoX = 15, y = c.y;
+    for (let i = seg; i >= 0; i--) { // do rabo para a cabeça
+      const px = c.x - i * passoX, py = y + Math.sin(px * .028 - t * 7) * 22;
+      const r = 13 * (1 - i / seg * .75);
+      ctx.fillStyle = i % 4 < 2 ? "#2f9a2c" : "#f6c21c";
+      ctx.beginPath(); ctx.arc(px, py, r, 0, 7); ctx.fill();
+    }
+    const hy = y + Math.sin(c.x * .028 - t * 7) * 22;
+    ctx.fillStyle = "#2f9a2c"; ctx.beginPath(); ctx.ellipse(c.x + 8, hy, 18, 13, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(c.x + 14, hy - 6, 4, 0, 7); ctx.fill();
+    ctx.fillStyle = "#111"; ctx.beginPath(); ctx.arc(c.x + 15, hy - 6, 2, 0, 7); ctx.fill();
+    if (Math.sin(t * 12) > 0) { ctx.strokeStyle = "#e1261c"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(c.x + 25, hy + 2); ctx.lineTo(c.x + 37, hy + 2); ctx.lineTo(c.x + 42, hy - 2); ctx.moveTo(c.x + 37, hy + 2); ctx.lineTo(c.x + 42, hy + 6); ctx.stroke(); }
+    ctx.restore();
+  }
+  function efeitos(t = 0) {
     const { ctx, w, h } = X; ctx.clearRect(0, 0, w, h);
+    if (chuva && performance.now() > fimChuva) chuva = false; // a chuva passa sozinha
+    if (cobra) desenhaCobra(ctx, w, h, t);
     if (chuva && gotas.length < 260) for (let i = 0; i < 6; i++) gotas.push({ x: Math.random() * (w + 200) - 100, y: -20, v: 9 + Math.random() * 7, l: 12 + Math.random() * 14 });
     ctx.strokeStyle = "rgba(190,215,255,.6)"; ctx.lineWidth = 1.3;
     gotas = gotas.filter(g => g.y < h + 30);
     for (const g of gotas) { g.y += g.v; g.x -= g.v * .18; ctx.beginPath(); ctx.moveTo(g.x, g.y); ctx.lineTo(g.x + g.l * .18, g.y - g.l); ctx.stroke(); }
-    confete = confete.filter(c => c.y < h + 40);
+    confete = confete.filter(c => c.y < h + 40 && c.x < w + 60);
     for (const c of confete) {
-      c.vy += .12; c.vx *= .99; c.x += c.vx; c.y += c.vy; c.a += c.va;
+      c.vy += c.g ?? .12; c.vx *= c.atrito ?? .99; c.x += c.vx; c.y += c.vy; c.a += c.va;
       ctx.save(); ctx.translate(c.x, c.y); ctx.rotate(c.a); ctx.scale(1, Math.cos(c.a * 1.7));
       ctx.fillStyle = c.cor; ctx.beginPath(); ctx.moveTo(-7, 0); ctx.lineTo(7, 0); ctx.lineTo(7, 14); ctx.lineTo(0, 10); ctx.lineTo(-7, 14); ctx.fill(); ctx.restore();
     }
@@ -425,16 +463,25 @@
     grito.classList.remove("ativo"); void grito.offsetWidth; grito.classList.add("ativo");
   }
   const FALAS = {
-    anarrie() { grita("Anarriê!"); rajada = 1; },
-    chuva() { grita("Olha a chuva!"); chuva = true; },
+    anarrie() { // vento: balança o varal e varre bandeirinhas pela tela
+      grita("Anarriê!"); rajada = 1;
+      for (let i = 0; i < 45; i++) confete.push({ x: -40 - Math.random() * 300, y: Math.random() * X.h, vx: 14 + Math.random() * 10, vy: (Math.random() - .5) * 2, g: -.01 + Math.random() * .02, atrito: 1, a: Math.random() * 6, va: (Math.random() - .5) * .4, cor: CORES[i % CORES.length] });
+    },
+    balance() {
+      grita("Balancê!"); document.body.classList.remove("balance"); void document.body.offsetWidth; document.body.classList.add("balance");
+      setTimeout(() => document.body.classList.remove("balance"), 1900);
+    },
+    chuva() { grita("Olha a chuva!"); chuva = true; fimChuva = performance.now() + 5000; },
+    cobra() { grita("Olha a cobra!"); cobra = { x: -40, y: X.h * (.62 + Math.random() * .2), v: 6.5, alfa: 1, fuga: false }; },
     mentira() {
-      grita("É mentira!"); chuva = false; gotas = gotas.filter(g => g.y > X.h * .5);
+      grita("É mentira!"); chuva = false; gotas = gotas.filter(g => g.y > X.h * .5); if (cobra) cobra.fuga = true;
       for (let i = 0; i < 140; i++) confete.push({ x: X.w / 2 + (Math.random() - .5) * 80, y: X.h * .55, vx: (Math.random() - .5) * 18, vy: -6 - Math.random() * 12, a: Math.random() * 6, va: (Math.random() - .5) * .3, cor: CORES[i % CORES.length] });
     },
   };
-  const marc = document.getElementById("marcacao"), chamar = document.getElementById("chamar");
-  chamar.addEventListener("click", () => { const ab = marc.classList.toggle("aberta"); chamar.setAttribute("aria-expanded", ab); });
-  document.getElementById("falas").addEventListener("click", e => { const b = e.target.closest("[data-fala]"); if (b) FALAS[b.dataset.fala](); });
+  document.getElementById("falas").addEventListener("click", e => {
+    const b = e.target.closest("[data-fala]"); if (!b) return;
+    b.classList.add("usada"); FALAS[b.dataset.fala]();
+  });
 
   /* ---------- laço principal ---------- */
   function monta() { montaVaral(); montaF(); montaX(); }
@@ -445,7 +492,7 @@
     const t = ms / 1000;
     rajada *= .985;
     if (visivel) { cordas.forEach(c => passo(c, t)); desenhaVaral(t); if (!reduz) fagulhas(t); }
-    efeitos();
+    efeitos(t);
     requestAnimationFrame(quadro);
   }
   if (reduz) { desenhaVaral(0); setInterval(() => { cordas.forEach(c => passo(c, 0)); desenhaVaral(0); efeitos(); }, 50); }

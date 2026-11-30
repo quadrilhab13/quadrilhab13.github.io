@@ -123,13 +123,13 @@ O GitHub Pages publica a branch `main`. Por isso, confira se o trabalho está ne
 Uma vez só:
 
 ```
-gh repo create quadrilha-b13 --public --source . --push
-gh api -X POST repos/SEU_USUARIO/quadrilha-b13/pages -f "source[branch]=main" -f "source[path]=/"
+gh repo create quadrilhab13/quadrilhab13.github.io --public --source . --push
+gh api -X POST repos/quadrilhab13/quadrilhab13.github.io/pages -f "source[branch]=main" -f "source[path]=/"
 ```
 
 Observação: as pastas `mockups/` e `docs/` também vão junto e ficam acessíveis pelo link. Isso não faz mal ao site.
 
-O site fica em `https://SEU_USUARIO.github.io/quadrilha-b13/`. Coloque esse link na bio do Instagram.
+O site fica em `https://quadrilhab13.github.io` (repositório quadrilhab13/quadrilhab13.github.io). Coloque esse link na bio do Instagram.
 
 Para atualizar depois:
 

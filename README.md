@@ -53,8 +53,7 @@ Copie esta linha para dentro de `AGENDA = [ ... ]` e troque os dados:
 - Um evento que já passou continua aparecendo, mas apagadinho e marcado "Já aconteceu".
 - No dia do evento, o cartão mostra "É hoje!".
 - `mapa` é opcional. Se você colar um link do Google Maps, aparece "Ver no mapa".
-- **Antes de publicar, apague os 3 eventos marcados `exemplo: true`.**
-- Sem nenhum evento futuro, o site mostra "Nova agenda em breve".
+- Sem nenhum evento futuro, o site entende que a temporada acabou e mostra o ingresso carimbado "Temporada encerrada", com o tema e o prêmio do ano. O texto de agradecimento fica em `ENCERRAMENTO`. Quando você colocar o primeiro evento novo, a agenda volta sozinha.
 
 ### Sorteios
 

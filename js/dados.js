@@ -85,6 +85,12 @@ export const HISTORIA = [
 //   { data: "2027-06-12", hora: "20:00", titulo: "Nome do arraiá", local: "Lugar, bairro", cidade: "Campos dos Goytacazes", mapa: "" },
 export const AGENDA = [];
 
+// Mensagem que aparece no lugar da agenda quando não há nenhum evento futuro
+// (temporada encerrada). Some sozinha quando você colocar o primeiro evento novo.
+export const ENCERRAMENTO = {
+  texto: "Obrigado a quem dançou, costurou, ensaiou, torceu e esteve no arraiá com a gente. Agora é descansar o pé e preparar a próxima.",
+};
+
 // ---------- Sorteios ----------
 // encerra: último dia do sorteio (nesse dia ele ainda aparece). Sem sorteio: deixe a lista vazia [].
 // Modelo:

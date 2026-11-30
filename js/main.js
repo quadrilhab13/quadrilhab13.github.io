@@ -1,6 +1,6 @@
 // Monta a página a partir de js/dados.js e roda os efeitos (varal, fagulhas, marcação).
 // Para mudar conteúdo, edite js/dados.js — não precisa mexer aqui.
-import { LINKS, SITE, TEMA, NUMEROS, HISTORIA, AGENDA, SORTEIOS, GALERIA } from "./dados.js";
+import { LINKS, SITE, TEMA, NUMEROS, HISTORIA, AGENDA, SORTEIOS, GALERIA, ENCERRAMENTO } from "./dados.js";
 import { separarAgenda, formatarData, sorteiosAtivos, linkValido, textoFalta, formatarHora, preenchido, eventoValido, destaqueTopo } from "./agenda.js";
 
 const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -69,7 +69,18 @@ const SEMANA_LONGA = { dom: "domingo", seg: "segunda", ter: "terça", qua: "quar
     el("span", { className: "falta", textContent: textoFalta(ev, hoje) }),
     ...(ev.exemplo ? [el("span", { className: "exemplo", textContent: "exemplo" })] : [])));
 });
-$("agenda-vazia").hidden = proximos.length > 0;
+// sem evento futuro = temporada encerrada: ingresso carimbado no lugar da agenda
+const encerrada = proximos.length === 0;
+$("encerrada").hidden = !encerrada;
+if (encerrada) {
+  const ano = TEMA.ano, marco = HISTORIA.find(h => String(h.ano) === String(ano));
+  $("enc-ano").textContent = ano;
+  $("enc-titulo").textContent = `A temporada ${ano} chegou ao fim`;
+  $("enc-tema").textContent = [TEMA.nome, TEMA.complemento].filter(Boolean).join(" ");
+  if (marco && preenchido(marco.premio)) { const p = premio(marco.premio); p.className = "enc-premio"; $("enc-premio").replaceWith(p); }
+  $("enc-texto").textContent = (ENCERRAMENTO?.texto || "") + ` A agenda de ${ano + 1} sai primeiro no Instagram.`;
+  $("agenda-sub").textContent = `Obrigado pela temporada ${ano}. As datas de ${ano + 1} aparecem aqui assim que forem fechadas.`;
+}
 trilha.hidden = proximos.length + passados.length === 0;
 requestAnimationFrame(() => {
   const prox = trilha.querySelector(".ingresso:not(.passou)");
@@ -81,7 +92,7 @@ arrastaComMouse(trilha);
 const txt = $("contagem-txt"), relogio = $("relogio");
 const tic = () => {
   const dest = destaqueTopo(AGENDA, new Date());
-  if (!dest) { txt.textContent = "Agenda da próxima temporada em breve"; return; }
+  if (!dest) { txt.textContent = `Temporada ${TEMA.ano} encerrada. Agenda ${TEMA.ano + 1} em breve`; return; }
   if (dest.tipo === "hoje") {
     txt.textContent = `É hoje! ${dest.evento.titulo}` + (dest.evento.hora ? `, ${formatarHora(dest.evento.hora)}` : "");
     return;

@@ -209,6 +209,26 @@
   .ingresso .falta{display:inline-block;margin-top:1.2rem;font-size:.9rem;color:var(--a1)}
   .ingresso.passou{filter:grayscale(.8);opacity:.45}
   .ingresso.passou .falta{color:var(--creme-2)}
+  /* temporada encerrada: ingresso carimbado */
+  .encerrada{position:relative;width:var(--largura);margin:3rem auto 0;display:grid;grid-template-columns:auto 1fr;border-radius:1.8rem;overflow:hidden;
+    border:1.5px solid transparent;
+    background:linear-gradient(160deg,rgba(var(--cartao),.85),rgba(8,8,24,.92)) padding-box,
+               linear-gradient(140deg,var(--a1),var(--a3) 40%,var(--a2) 70%,var(--a4)) border-box}
+  .enc-ano{display:grid;place-items:center;padding:2rem clamp(1.5rem,4vw,3rem);
+    font-size:clamp(3.5rem,9vw,7rem);font-weight:800;letter-spacing:-.05em;line-height:.85;writing-mode:vertical-rl;transform:rotate(180deg);
+    background:linear-gradient(180deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .enc-corpo{padding:clamp(1.8rem,4vw,3rem);border-left:2px dashed rgba(255,255,255,.22)}
+  .enc-corpo > *{max-width:36rem}
+  .enc-corpo h3{font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.1;letter-spacing:-.02em}
+  .enc-tema{margin-top:.4rem;font-family:var(--fonte-tema);font-size:1.4rem;color:var(--a1)}
+  .enc-premio{display:inline-flex;align-items:center;gap:.5rem;margin-top:1rem;padding:.3rem .85rem .3rem .4rem;border-radius:999px;
+    font-size:.9rem;font-weight:600;color:var(--a1);background:rgba(var(--brilho),.12);border:1px solid rgba(var(--brilho),.45)}
+  .enc-premio svg{width:1.3rem;height:1.3rem;flex:none}
+  .enc-corpo > p:not([class]){margin-top:1rem;color:var(--creme-2)}
+  .enc-corpo .btn{margin-top:1.6rem}
+  .carimbo{position:absolute;top:1.6rem;right:1.6rem;padding:.5rem .9rem;border:3px double var(--a3);border-radius:.5rem;color:var(--a3);
+    font-weight:800;font-size:1.05rem;line-height:1.05;text-align:center;transform:rotate(-9deg);opacity:.85;
+    mix-blend-mode:screen;box-shadow:inset 0 0 0 1px rgba(var(--brilho),.2)}
   .exemplo{position:absolute;bottom:1.6rem;right:1.8rem;font-size:.75rem;padding:.1rem .5rem;border-radius:999px;border:1px dashed rgba(255,255,255,.4);opacity:.8}
 
   /* ---------- varal de fotos ---------- */
@@ -311,6 +331,10 @@
     .cartaz{width:min(82%,22rem);margin-inline:auto}
     .tema-itens{grid-template-columns:1fr}
     .faca-in{grid-template-columns:1fr}
+    .encerrada{grid-template-columns:1fr}
+    .enc-corpo{border-left:0}
+    .enc-ano{writing-mode:horizontal-tb;transform:none;border-bottom:2px dashed rgba(255,255,255,.22);justify-items:start;padding:1.6rem 1.8rem 1.2rem}
+    .carimbo{top:1.4rem;right:1.2rem;font-size:.9rem}
   }
   @media (max-width:420px){ .nav .btn-fogo{display:none} }
   /* menos movimento: corta só o que se mexe sozinho; o que a pessoa pede clicando (marcação) continua */
@@ -405,10 +429,20 @@
     <section class="agenda" id="agenda" aria-labelledby="h-agenda">
       <div class="cab">
         <h2 id="h-agenda">Onde a gente<br>vai dançar</h2>
-        <p>Arraiás, concursos e festas confirmados para a temporada. Arraste para o lado para ver todos.</p>
+        <p id="agenda-sub">Arraiás, concursos e festas confirmados para a temporada. Arraste para o lado para ver todos.</p>
       </div>
       <ol class="trilha" id="trilha"></ol>
-      <p class="vazio" id="agenda-vazia" hidden>A agenda da próxima temporada ainda não foi fechada. As datas saem primeiro no <a href="https://www.instagram.com/quadrilha.b13/">Instagram da B13</a>.</p>
+      <article class="encerrada" id="encerrada" hidden aria-labelledby="enc-titulo">
+        <div class="enc-ano" id="enc-ano"></div>
+        <div class="enc-corpo">
+          <h3 id="enc-titulo"></h3>
+          <p class="enc-tema" id="enc-tema"></p>
+          <p class="enc-premio" id="enc-premio" hidden></p>
+          <p id="enc-texto"></p>
+          <a class="btn btn-vidro" href="https://www.instagram.com/quadrilha.b13/" target="_blank" rel="noopener">Acompanhar no Instagram</a>
+        </div>
+        <span class="carimbo" aria-hidden="true">Temporada<br>encerrada</span>
+      </article>
     </section>
 
     <section class="galeria" id="galeria" aria-labelledby="h-galeria">

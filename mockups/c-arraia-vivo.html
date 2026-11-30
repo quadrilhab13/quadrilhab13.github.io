@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup C — Arraiá vivo | Quadrilha B13</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --creme:#fff3df;
+    --creme-2:#f3dcc0;
+    --brasa:#ff8a3d;
+    --rosa:#ff4e7e;
+    --roxo:#7b2d8e;
+    --anil:#15173a;
+    --azul:#2f6bff;
+    --fonte:"Bricolage Grotesque", system-ui, sans-serif;
+    --p:0; /* progresso da rolagem: 0 = fim de tarde, 1 = noite */
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--fonte);color:var(--creme);line-height:1.55;background:var(--anil);overflow-x:hidden}
+  a,button{color:inherit;font:inherit}
+  button{cursor:pointer;border:0;background:none}
+  :focus-visible{outline:3px solid var(--brasa);outline-offset:3px;border-radius:6px}
+
+  /* ---------- céu que vira noite ---------- */
+  .ceu{position:fixed;inset:0;z-index:-1;pointer-events:none}
+  .ceu div{position:absolute;inset:0}
+  .tarde{background:linear-gradient(180deg,#2b1d63 0%,#8a2f7c 32%,#e8466c 58%,#ff8a3d 80%,#ffc46b 100%)}
+  .noite{opacity:calc(var(--p) * 1.25);
+    background:
+      radial-gradient(120% 60% at 50% 115%, rgba(255,120,40,.35), transparent 60%),
+      linear-gradient(180deg,#05071d 0%,#0f1238 45%,#2a1748 100%)}
+  .estrelas{opacity:calc(var(--p) * 1.4 - .2);
+    background-image:
+      radial-gradient(1.6px 1.6px at 8% 12%,#fff 50%,transparent 51%),
+      radial-gradient(1.2px 1.2px at 22% 30%,#fffc 50%,transparent 51%),
+      radial-gradient(1.8px 1.8px at 37% 8%,#fff 50%,transparent 51%),
+      radial-gradient(1.2px 1.2px at 49% 24%,#fffa 50%,transparent 51%),
+      radial-gradient(1.6px 1.6px at 63% 14%,#fff 50%,transparent 51%),
+      radial-gradient(1.2px 1.2px at 74% 34%,#fffb 50%,transparent 51%),
+      radial-gradient(1.8px 1.8px at 86% 9%,#fff 50%,transparent 51%),
+      radial-gradient(1.2px 1.2px at 94% 27%,#fffa 50%,transparent 51%),
+      radial-gradient(1.2px 1.2px at 15% 52%,#fff8 50%,transparent 51%),
+      radial-gradient(1.4px 1.4px at 57% 46%,#fff9 50%,transparent 51%),
+      radial-gradient(1.2px 1.2px at 81% 58%,#fff8 50%,transparent 51%);
+    animation:pisca 5s ease-in-out infinite alternate}
+  @keyframes pisca{to{filter:brightness(.6)}}
+
+  /* ---------- nav ---------- */
+  .nav{position:fixed;top:.8rem;left:50%;transform:translateX(-50%);z-index:20;width:min(70rem,100% - 1.5rem);
+    display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.5rem .6rem .5rem 1rem;border-radius:999px;
+    background:rgba(20,14,50,.35);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);
+    border:1px solid rgba(255,255,255,.14)}
+  .marca{display:flex;align-items:center;gap:.55rem;text-decoration:none;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+  .marca img{width:2.2rem;height:2.2rem;object-fit:contain}
+  .nav ul{display:flex;gap:1.6rem;list-style:none;font-weight:500}
+  .nav ul a{text-decoration:none;opacity:.8}
+  .nav ul a:hover{opacity:1}
+  .btn{display:inline-flex;align-items:center;gap:.5rem;white-space:nowrap;text-decoration:none;font-weight:700;padding:.85rem 1.5rem;border-radius:999px;
+    transition:transform .25s cubic-bezier(.2,.9,.3,1.3), box-shadow .25s}
+  .btn:hover{transform:translateY(-2px) scale(1.03)}
+  .btn-fogo{color:#2a0e00;background:linear-gradient(120deg,#ffd27a,#ff8a3d 45%,#ff4e7e);background-size:200% 100%;
+    box-shadow:0 10px 30px -10px rgba(255,110,60,.8);animation:brilho 6s linear infinite}
+  @keyframes brilho{to{background-position:200% 0}}
+  .btn-vidro{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(8px)}
+  .nav .btn{padding:.55rem 1.1rem}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;min-height:100svh;display:grid;align-items:center;padding:12rem 0 5rem;overflow:hidden}
+  #fagulhas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  #varal{position:absolute;top:0;left:0;width:100%;height:210px;touch-action:none;cursor:grab;z-index:2}
+  #varal.puxando{cursor:grabbing}
+  .dica{position:absolute;top:150px;right:1.5rem;z-index:3;font-size:.85rem;opacity:.75;pointer-events:none;
+    animation:some 1s 3s both}
+  @keyframes some{from{opacity:0;transform:translateY(-6px)}to{opacity:.75}}
+  .hero-in{position:relative;z-index:1;width:min(70rem,100% - 2.5rem);margin-inline:auto;display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center}
+  h1{font-weight:800;font-size:clamp(2.8rem,7.2vw,6.2rem);line-height:.95;letter-spacing:-.035em;font-variation-settings:"opsz" 96}
+  h1 .p{display:inline-block;background:linear-gradient(100deg,#fff3df 10%,#ffd27a 35%,#ff8a3d 55%,#ff4e7e 75%,#fff3df 95%);
+    background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:entra .9s cubic-bezier(.2,.8,.2,1) both, corre 9s linear infinite;animation-delay:calc(var(--i) * 70ms), 0s}
+  @keyframes entra{from{opacity:0;transform:translateY(.5em) rotate(4deg);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+  @keyframes corre{to{background-position:-250% 0}}
+  .hero p.intro{max-width:32rem;margin-top:1.5rem;font-size:1.15rem;color:var(--creme-2);animation:entra 1s .7s both}
+  .contagem{display:inline-flex;align-items:center;gap:.8rem;margin-top:1.8rem;padding:.55rem 1rem .55rem .6rem;border-radius:999px;text-decoration:none;
+    background:rgba(10,8,30,.35);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px);animation:entra 1s .85s both}
+  .contagem .pulso{width:.7rem;height:.7rem;border-radius:50%;background:var(--brasa);box-shadow:0 0 0 0 rgba(255,138,61,.7);animation:pulso 1.6s infinite}
+  @keyframes pulso{to{box-shadow:0 0 0 12px rgba(255,138,61,0)}}
+  .contagem b{font-variant-numeric:tabular-nums}
+  .acoes{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem;animation:entra 1s 1s both}
+
+  .palco{position:relative;display:grid;place-items:center;perspective:900px}
+  .aura{position:absolute;width:115%;aspect-ratio:1;border-radius:50%;
+    background:conic-gradient(from 0deg,#ff4e7e,#ff8a3d,#ffd27a,#3aa935,#2f6bff,#7b2d8e,#ff4e7e);
+    filter:blur(60px);opacity:.55;animation:gira 14s linear infinite}
+  @keyframes gira{to{transform:rotate(1turn)}}
+  .flutua{animation:flutua 6s ease-in-out infinite}
+  @keyframes flutua{50%{transform:translateY(-14px)}}
+  .logo{width:min(100%,30rem);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .4s cubic-bezier(.2,.8,.2,1);
+    filter:drop-shadow(0 40px 50px rgba(0,0,0,.45));animation:surge 1.2s .2s cubic-bezier(.2,.9,.3,1.25) backwards}
+  @keyframes surge{from{opacity:0;transform:scale(.7) rotate(-10deg)}to{opacity:1;transform:none}}
+
+  /* ---------- agenda ---------- */
+  .agenda{position:relative;padding:7rem 0 8rem}
+  .cab{width:min(70rem,100% - 2.5rem);margin-inline:auto;display:flex;align-items:end;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+  h2{font-weight:800;font-size:clamp(2.2rem,5vw,4rem);line-height:1;letter-spacing:-.03em}
+  .cab p{max-width:26rem;color:var(--creme-2)}
+  .trilha{display:flex;gap:1.4rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:3rem max(1.25rem,calc((100% - 70rem)/2)) 2rem;
+    scroll-padding-inline:max(1.25rem,calc((100% - 70rem)/2));
+    scrollbar-width:none;cursor:grab}
+  .trilha::-webkit-scrollbar{display:none}
+  .trilha.arrastando{cursor:grabbing;scroll-snap-type:none}
+  .ingresso{flex:0 0 min(22rem,82vw);scroll-snap-align:start;position:relative;border-radius:1.6rem;padding:1.8rem;
+    border:1.5px solid transparent;
+    background:linear-gradient(160deg,rgba(30,22,70,.82),rgba(18,14,45,.9)) padding-box,
+               linear-gradient(140deg,#ffd27a,#ff4e7e 40%,#7b2d8e 70%,#2f6bff) border-box;
+    transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+  .ingresso:hover{transform:translateY(-8px) rotate(-1deg)}
+  .ingresso .dia{font-size:5.5rem;font-weight:800;line-height:.85;letter-spacing:-.05em;
+    background:linear-gradient(180deg,#ffd27a,#ff6a4d);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .ingresso .mes{font-size:1.2rem;font-weight:700;margin-top:.4rem}
+  .ingresso h3{font-size:1.35rem;line-height:1.2;margin-top:1.4rem;font-weight:700}
+  .ingresso .onde{color:var(--creme-2);margin-top:.4rem}
+  .ingresso .hora{position:absolute;top:1.8rem;right:1.8rem;padding:.25rem .75rem;border-radius:999px;background:rgba(255,255,255,.1);font-weight:700}
+  .ingresso .falta{display:inline-block;margin-top:1.2rem;font-size:.9rem;color:#ffd27a}
+  .ingresso.passou{filter:grayscale(.8);opacity:.45}
+  .ingresso.passou .falta{color:var(--creme-2)}
+  .exemplo{position:absolute;bottom:1.6rem;right:1.8rem;font-size:.75rem;opacity:.55}
+  .nota{width:min(70rem,100% - 2.5rem);margin:1rem auto 0;font-size:.9rem;opacity:.6}
+
+  /* ---------- marcação (surpresa) ---------- */
+  #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+  .marcacao{position:fixed;right:1.2rem;bottom:1.2rem;z-index:40;display:flex;flex-direction:column;align-items:end;gap:.6rem}
+  .marcacao .falas{display:flex;flex-direction:column;align-items:end;gap:.5rem;transform-origin:bottom right;transition:transform .35s cubic-bezier(.2,.9,.3,1.3),opacity .25s}
+  .marcacao:not(.aberta) .falas{transform:scale(.6) translateY(20px);opacity:0;pointer-events:none}
+  .fala{padding:.6rem 1.1rem;border-radius:999px;font-weight:700;background:rgba(20,14,50,.75);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(10px)}
+  .fala:hover{background:rgba(255,138,61,.35)}
+  .chamar{display:flex;align-items:center;gap:.6rem;padding:.8rem 1.2rem;border-radius:999px;font-weight:800;color:#2a0e00;
+    background:linear-gradient(120deg,#ffd27a,#ff8a3d);box-shadow:0 12px 30px -8px rgba(255,110,60,.7)}
+  .chamar svg{width:1.2rem;height:1.2rem}
+  .grito{position:fixed;inset:0;z-index:35;display:grid;place-items:center;pointer-events:none;
+    font-weight:800;font-size:clamp(3rem,12vw,9rem);letter-spacing:-.04em;text-align:center;padding:1rem}
+  .grito span{background:linear-gradient(100deg,#ffd27a,#ff8a3d,#ff4e7e);-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 10px 30px rgba(0,0,0,.4))}
+  .grito.ativo span{animation:grita 1.6s cubic-bezier(.2,.9,.3,1.3) both}
+  @keyframes grita{0%{opacity:0;transform:scale(.4) rotate(-8deg)}25%{opacity:1;transform:scale(1.05) rotate(2deg)}70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.15)}}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+  @media (max-width:860px){
+    .nav ul{display:none}
+    .hero{padding-top:11rem}
+    .hero-in{grid-template-columns:1fr;text-align:left}
+    .palco{order:-1}
+    .logo{width:min(72%,19rem)}
+    .dica{top:160px;left:1.25rem;right:auto}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    h1 .p{opacity:1}
+  }
+</style>
+</head>
+<body>
+  <div class="ceu" aria-hidden="true"><div class="tarde"></div><div class="noite"></div><div class="estrelas"></div></div>
+
+  <nav class="nav" aria-label="Principal">
+    <a class="marca" href="#"><img src="../img/logo-b13.png" alt="">Quadrilha B13</a>
+    <ul>
+      <li><a href="#">História</a></li>
+      <li><a href="#agenda">Agenda</a></li>
+      <li><a href="#">Galeria</a></li>
+      <li><a href="#">Faça parte</a></li>
+    </ul>
+    <a class="btn btn-fogo" href="#agenda">Ver agenda</a>
+  </nav>
+
+  <header class="hero" id="hero">
+    <canvas id="fagulhas" aria-hidden="true"></canvas>
+    <canvas id="varal" aria-label="Varal de bandeirinhas: arraste para balançar"></canvas>
+    <p class="dica" aria-hidden="true">Puxe o varal</p>
+    <div class="hero-in">
+      <div>
+        <h1 id="titulo">Cinco anos levando a roça pro arraiá</h1>
+        <p class="intro">Somos a Quadrilha B13, da categoria roça, de Campos dos Goytacazes. Arte, dança e cultura em cada passo.</p>
+        <a class="contagem" href="#agenda"><span class="pulso"></span><span>Próxima apresentação em <b id="relogio">…</b></span></a>
+        <div class="acoes">
+          <a class="btn btn-fogo" href="#agenda">Ver agenda</a>
+          <a class="btn btn-vidro" href="#">Quero dançar</a>
+        </div>
+      </div>
+      <div class="palco" id="palco">
+        <div class="aura" aria-hidden="true"></div>
+        <div class="flutua"><img class="logo" id="logo" src="../img/logo-b13.png" alt="Logo da Quadrilha B13: brasão de juta com sanfona, bandeirinhas e coração"></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="agenda" id="agenda">
+    <div class="cab">
+      <h2>Onde a gente<br>vai dançar</h2>
+      <p>Arraiás, concursos e festas confirmados para a temporada. Arraste para o lado para ver todos.</p>
+    </div>
+    <div class="trilha" id="trilha"></div>
+    <p class="nota">Mockup C: datas de exemplo, calculadas a partir de hoje para a contagem funcionar.</p>
+  </section>
+
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="grito" id="grito" aria-hidden="true"><span></span></div>
+  <p class="sr" aria-live="polite" id="anuncio"></p>
+
+  <div class="marcacao" id="marcacao">
+    <div class="falas" id="falas">
+      <button class="fala" data-fala="anarrie">Anarriê!</button>
+      <button class="fala" data-fala="chuva">Olha a chuva!</button>
+      <button class="fala" data-fala="mentira">É mentira!</button>
+    </div>
+    <button class="chamar" id="chamar" aria-expanded="false" aria-controls="falas">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 4v16"/><path d="M4 5h13l-3 4 3 4H4"/></svg>
+      Marcação
+    </button>
+  </div>
+
+<script>
+(() => {
+  const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const CORES = ["#e1261c", "#ff8a3d", "#3aa935", "#2f6bff", "#7b2d8e", "#f6c21c"];
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  const raiz = document.documentElement;
+
+  /* ---------- céu acompanha a rolagem ---------- */
+  const ceu = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    raiz.style.setProperty("--p", max > 0 ? Math.min(1, scrollY / (max * 0.8)).toFixed(3) : 0);
+  };
+  addEventListener("scroll", ceu, { passive: true }); ceu();
+
+  /* ---------- título palavra por palavra ---------- */
+  const h1 = document.getElementById("titulo");
+  h1.innerHTML = h1.textContent.split(" ").map((w, i) => `<span class="p" style="--i:${i}">${w}</span>`).join(" ");
+
+  /* ---------- canvas helper ---------- */
+  function ajusta(cv) {
+    const r = cv.getBoundingClientRect();
+    cv.width = r.width * dpr; cv.height = r.height * dpr;
+    const ctx = cv.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, w: r.width, h: r.height };
+  }
+
+  /* ---------- varal com física (verlet) ---------- */
+  const cvV = document.getElementById("varal");
+  let V, cordas = [], arrastado = null, ptr = null, rajada = 0;
+  function montaVaral() {
+    V = ajusta(cvV);
+    const n = V.w < 600 ? 14 : 26;
+    // folga calculada para a barriga da corda caber no canvas: f ≈ 1 + 8/3·(flecha/vão)²
+    const vao = V.w + 40, folga = flecha => 1 + (8 / 3) * (flecha / vao) ** 2;
+    const flecha = Math.min(100, vao * .17);
+    cordas = [
+      { y0: 26, n: n - 4, folga: folga(flecha * .75), alfa: .55, esc: .8 },
+      { y0: 6,  n,        folga: folga(flecha),       alfa: 1,   esc: 1 },
+    ].map(c => {
+      const pts = [];
+      for (let i = 0; i < c.n; i++) { const x = -20 + (V.w + 40) * i / (c.n - 1); pts.push({ x, y: c.y0, px: x, py: c.y0, fixo: i === 0 || i === c.n - 1 }); }
+      return { ...c, pts, rest: (V.w + 40) / (c.n - 1) * c.folga };
+    });
+    for (let k = 0; k < 120; k++) cordas.forEach(c => passo(c, 0)); // já começa assentado
+  }
+  function passo(c, t) {
+    const P = c.pts;
+    P.forEach((p, i) => {
+      if (p.fixo || p === arrastado) return;
+      const vx = (p.x - p.px) * .985, vy = (p.y - p.py) * .985;
+      p.px = p.x; p.py = p.y;
+      p.x += vx; p.y += vy + .42 - rajada * .9 * (.5 + .5 * Math.sin(t * 6 + i * .8));
+    });
+    for (let k = 0; k < 8; k++) for (let i = 1; i < P.length; i++) {
+      const a = P[i - 1], b = P[i], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1;
+      const f = (d - c.rest) / d, la = a.fixo || a === arrastado, lb = b.fixo || b === arrastado;
+      const ka = la ? 0 : lb ? 1 : .5, kb = lb ? 0 : la ? 1 : .5;
+      a.x += dx * f * ka; a.y += dy * f * ka; b.x -= dx * f * kb; b.y -= dy * f * kb;
+    }
+  }
+  function desenhaVaral(t) {
+    const { ctx, w, h } = V; ctx.clearRect(0, 0, w, h);
+    cordas.forEach((c, ci) => {
+      const P = c.pts;
+      ctx.globalAlpha = c.alfa;
+      ctx.beginPath(); ctx.moveTo(P[0].x, P[0].y);
+      for (let i = 1; i < P.length - 1; i++) ctx.quadraticCurveTo(P[i].x, P[i].y, (P[i].x + P[i + 1].x) / 2, (P[i].y + P[i + 1].y) / 2);
+      ctx.lineTo(P[P.length - 1].x, P[P.length - 1].y);
+      ctx.strokeStyle = "rgba(255,240,215,.75)"; ctx.lineWidth = 1.4; ctx.stroke();
+      for (let i = 1; i < P.length; i++) {
+        const a = P[i - 1], b = P[i], ang = Math.atan2(b.y - a.y, b.x - a.x);
+        const fw = c.rest * .74 * c.esc, fh = fw * 1.2;
+        const tremor = Math.sin(t * 3 + i * .9 + ci) * (.05 + rajada * .35);
+        ctx.save(); ctx.translate((a.x + b.x) / 2, (a.y + b.y) / 2); ctx.rotate(ang + tremor);
+        ctx.beginPath(); ctx.moveTo(-fw / 2, 0); ctx.lineTo(fw / 2, 0); ctx.lineTo(fw / 2, fh); ctx.lineTo(0, fh * .72); ctx.lineTo(-fw / 2, fh); ctx.closePath();
+        ctx.fillStyle = CORES[(i + ci * 2) % CORES.length]; ctx.fill();
+        const g = ctx.createLinearGradient(-fw / 2, 0, fw / 2, fh); g.addColorStop(0, "rgba(255,255,255,.28)"); g.addColorStop(.6, "rgba(255,255,255,0)"); g.addColorStop(1, "rgba(0,0,0,.18)");
+        ctx.fillStyle = g; ctx.fill(); ctx.restore();
+      }
+    });
+    ctx.globalAlpha = 1;
+  }
+  const posV = e => { const r = cvV.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  cvV.addEventListener("pointerdown", e => {
+    const q = posV(e); let melhor = null, dist = 60;
+    cordas.slice().reverse().forEach(c => c.pts.forEach(p => { const d = Math.hypot(p.x - q.x, p.y - q.y); if (!p.fixo && d < dist) { dist = d; melhor = p; } }));
+    if (melhor) { arrastado = melhor; cvV.setPointerCapture(e.pointerId); cvV.classList.add("puxando"); document.querySelector(".dica").style.display = "none"; }
+  });
+  cvV.addEventListener("pointermove", e => {
+    const q = posV(e);
+    if (arrastado) { arrastado.px = arrastado.x; arrastado.py = arrastado.y; arrastado.x = q.x; arrastado.y = Math.max(-10, Math.min(V.h - 10, q.y)); }
+    else if (ptr) { // passar a mão nas bandeirinhas
+      const dx = q.x - ptr.x, dy = q.y - ptr.y;
+      cordas.forEach(c => c.pts.forEach(p => { if (!p.fixo && Math.hypot(p.x - q.x, p.y - q.y) < 45) { p.x += dx * .25; p.y += dy * .25; } }));
+    }
+    ptr = q;
+  });
+  const solta = () => { arrastado = null; cvV.classList.remove("puxando"); };
+  cvV.addEventListener("pointerup", solta); cvV.addEventListener("pointercancel", solta);
+  cvV.addEventListener("pointerleave", () => { ptr = null; });
+
+  /* ---------- fagulhas da fogueira ---------- */
+  const cvF = document.getElementById("fagulhas"); let F, faiscas = [];
+  const montaF = () => { F = ajusta(cvF); };
+  function nasce(x, y, forca = 1) {
+    faiscas.push({ x, y, vx: (Math.random() - .5) * .6 * forca, vy: -(.6 + Math.random() * 1.6) * forca, vida: 1, gasto: .004 + Math.random() * .008, r: .8 + Math.random() * 2, s: Math.random() * 9 });
+  }
+  function fagulhas(t) {
+    const { ctx, w, h } = F; ctx.clearRect(0, 0, w, h);
+    if (faiscas.length < 110 && Math.random() < .6) nasce(w * (.25 + Math.random() * .75), h + 4);
+    ctx.globalCompositeOperation = "lighter";
+    faiscas = faiscas.filter(p => p.vida > 0);
+    for (const p of faiscas) {
+      p.vx += Math.sin(t * 2 + p.s) * .015; p.x += p.vx; p.y += p.vy; p.vida -= p.gasto;
+      const a = Math.max(0, p.vida);
+      ctx.fillStyle = `rgba(255,${120 + 100 * a | 0},50,${a * .15})`; ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 4, 0, 7); ctx.fill();
+      ctx.fillStyle = `rgba(255,${190 + 60 * a | 0},120,${a * .9})`; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill();
+    }
+    ctx.globalCompositeOperation = "source-over";
+  }
+  const hero = document.getElementById("hero");
+  hero.addEventListener("pointerdown", e => {
+    if (e.target.closest("a,button,#varal")) return;
+    const r = cvF.getBoundingClientRect();
+    for (let i = 0; i < 40; i++) nasce(e.clientX - r.left, e.clientY - r.top, 1.8);
+  });
+
+  /* ---------- logo inclina com o mouse ---------- */
+  const logo = document.getElementById("logo");
+  hero.addEventListener("pointermove", e => {
+    if (e.pointerType !== "mouse") return;
+    const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+    logo.style.setProperty("--ry", (x * 18).toFixed(1) + "deg"); logo.style.setProperty("--rx", (-y * 14).toFixed(1) + "deg");
+  });
+
+  /* ---------- agenda (exemplo relativo a hoje) ---------- */
+  const MES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+  const SEM = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
+  const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+  const em = (dias, h) => { const d = new Date(hoje); d.setDate(d.getDate() + dias); d.setHours(h, 0, 0, 0); return d; };
+  const AGENDA = [
+    { quando: em(-6, 19), titulo: "Ensaio aberto na quadra", onde: "Quadra do bairro, Campos" },
+    { quando: em(12, 20), titulo: "Arraiá de abertura da temporada", onde: "Praça São Salvador, Campos" },
+    { quando: em(19, 21), titulo: "Concurso municipal de quadrilhas", onde: "Ginásio do Farol, Campos" },
+    { quando: em(26, 20), titulo: "Festa junina da escola parceira", onde: "Escola municipal, Guarus" },
+    { quando: em(33, 22), titulo: "Grande final regional", onde: "Arena de eventos, Campos" },
+  ];
+  const trilha = document.getElementById("trilha");
+  const agora = Date.now();
+  trilha.innerHTML = AGENDA.map(ev => {
+    const diaEv = new Date(ev.quando); diaEv.setHours(0, 0, 0, 0); // compara só o dia, não a hora
+    const passou = diaEv < hoje, dias = Math.round((diaEv - hoje) / 864e5);
+    const falta = passou ? "Já aconteceu" : dias === 0 ? "É hoje!" : dias === 1 ? "É amanhã" : `Faltam ${dias} dias`;
+    return `<article class="ingresso${passou ? " passou" : ""}">
+      <span class="hora">${ev.quando.getHours()}h</span>
+      <div class="dia">${String(ev.quando.getDate()).padStart(2, "0")}</div>
+      <div class="mes">${MES[ev.quando.getMonth()]}, ${SEM[ev.quando.getDay()]}</div>
+      <h3>${ev.titulo}</h3><p class="onde">${ev.onde}</p>
+      <span class="falta">${falta}</span><span class="exemplo">exemplo</span>
+    </article>`;
+  }).join("");
+  // começa no próximo evento
+  requestAnimationFrame(() => { const prox = trilha.querySelector(".ingresso:not(.passou)"); if (prox) trilha.scrollLeft = prox.offsetLeft - trilha.firstElementChild.offsetLeft; });
+  // arrastar com o mouse
+  let arr = null;
+  trilha.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse") return; arr = { x: e.clientX, s: trilha.scrollLeft }; trilha.classList.add("arrastando"); });
+  addEventListener("pointermove", e => { if (arr) trilha.scrollLeft = arr.s - (e.clientX - arr.x); });
+  addEventListener("pointerup", () => { if (arr) { arr = null; trilha.classList.remove("arrastando"); } });
+
+  /* ---------- contagem regressiva ---------- */
+  const relogio = document.getElementById("relogio");
+  const proximo = AGENDA.find(ev => ev.quando > Date.now());
+  const tic = () => {
+    if (!proximo) { relogio.textContent = "em breve"; return; }
+    let s = Math.max(0, (proximo.quando - Date.now()) / 1000 | 0);
+    const d = s / 86400 | 0; s %= 86400; const h = s / 3600 | 0; s %= 3600; const m = s / 60 | 0; s %= 60;
+    relogio.textContent = `${d}d ${String(h).padStart(2, "0")}h ${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
+  };
+  tic(); setInterval(tic, 1000);
+
+  /* ---------- marcação: chuva, mentira, anarriê ---------- */
+  const cvX = document.getElementById("fx"); let X, chuva = false, gotas = [], confete = [];
+  const montaX = () => { X = ajusta(cvX); };
+  function efeitos() {
+    const { ctx, w, h } = X; ctx.clearRect(0, 0, w, h);
+    if (chuva && gotas.length < 260) for (let i = 0; i < 6; i++) gotas.push({ x: Math.random() * (w + 200) - 100, y: -20, v: 9 + Math.random() * 7, l: 12 + Math.random() * 14 });
+    ctx.strokeStyle = "rgba(190,215,255,.6)"; ctx.lineWidth = 1.3;
+    gotas = gotas.filter(g => g.y < h + 30);
+    for (const g of gotas) { g.y += g.v; g.x -= g.v * .18; ctx.beginPath(); ctx.moveTo(g.x, g.y); ctx.lineTo(g.x + g.l * .18, g.y - g.l); ctx.stroke(); }
+    confete = confete.filter(c => c.y < h + 40);
+    for (const c of confete) {
+      c.vy += .12; c.vx *= .99; c.x += c.vx; c.y += c.vy; c.a += c.va;
+      ctx.save(); ctx.translate(c.x, c.y); ctx.rotate(c.a); ctx.scale(1, Math.cos(c.a * 1.7));
+      ctx.fillStyle = c.cor; ctx.beginPath(); ctx.moveTo(-7, 0); ctx.lineTo(7, 0); ctx.lineTo(7, 14); ctx.lineTo(0, 10); ctx.lineTo(-7, 14); ctx.fill(); ctx.restore();
+    }
+  }
+  const grito = document.getElementById("grito"), anuncio = document.getElementById("anuncio");
+  function grita(txt) {
+    grito.firstElementChild.textContent = txt; anuncio.textContent = txt;
+    grito.classList.remove("ativo"); void grito.offsetWidth; grito.classList.add("ativo");
+  }
+  const FALAS = {
+    anarrie() { grita("Anarriê!"); rajada = 1; },
+    chuva() { grita("Olha a chuva!"); chuva = true; },
+    mentira() {
+      grita("É mentira!"); chuva = false; gotas = gotas.filter(g => g.y > X.h * .5);
+      for (let i = 0; i < 140; i++) confete.push({ x: X.w / 2 + (Math.random() - .5) * 80, y: X.h * .55, vx: (Math.random() - .5) * 18, vy: -6 - Math.random() * 12, a: Math.random() * 6, va: (Math.random() - .5) * .3, cor: CORES[i % CORES.length] });
+    },
+  };
+  const marc = document.getElementById("marcacao"), chamar = document.getElementById("chamar");
+  chamar.addEventListener("click", () => { const ab = marc.classList.toggle("aberta"); chamar.setAttribute("aria-expanded", ab); });
+  document.getElementById("falas").addEventListener("click", e => { const b = e.target.closest("[data-fala]"); if (b) FALAS[b.dataset.fala](); });
+
+  /* ---------- laço principal ---------- */
+  function monta() { montaVaral(); montaF(); montaX(); }
+  monta(); let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(monta, 150); });
+  let visivel = true;
+  new IntersectionObserver(([e]) => { visivel = e.isIntersecting; }).observe(hero);
+  function quadro(ms) {
+    const t = ms / 1000;
+    rajada *= .985;
+    if (visivel) { cordas.forEach(c => passo(c, t)); desenhaVaral(t); if (!reduz) fagulhas(t); }
+    efeitos();
+    requestAnimationFrame(quadro);
+  }
+  if (reduz) { desenhaVaral(0); setInterval(() => { cordas.forEach(c => passo(c, 0)); desenhaVaral(0); efeitos(); }, 50); }
+  else requestAnimationFrame(quadro);
+})();
+</script>
+</body>
+</html>
